@@ -129,7 +129,7 @@ OC.L10N.register(
 	"Donations & enterprise" : "Donationer & erhverv",
 	"Done" : "Færdig",
 	"Download CSV" : "Hent CSV",
-	"Download CSV template" : "Download CSV-skabelon",
+	"Download CSV template" : "Hent CSV-skabelon",
 	"Download PDF" : "Hent PDF",
 	"Download all settings, catalogues and business data as one encrypted file — then import it on your production instance." : "Download alle indstillinger, kataloger og forretningsdata som én krypteret fil — og importér den på din produktionsinstans.",
 	"Download encrypted transfer file" : "Download krypteret overførselsfil",

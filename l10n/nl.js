@@ -78,7 +78,7 @@ OC.L10N.register(
 	"Contract deadlines" : "Contracttermijnen",
 	"Contract details" : "Contractdetails",
 	"Contract end" : "Contracteinde",
-	"Contract expired: %s" : "Contract verlopen: %s",
+	"Contract expired: %s" : "Overeenkomst verlopen: %s",
 	"Contract list" : "Contractenlijst",
 	"Contract managers" : "Contractmanagers",
 	"Contract partners and vendors." : "Contractpartners en leveranciers.",
