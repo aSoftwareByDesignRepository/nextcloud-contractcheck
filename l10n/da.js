@@ -322,7 +322,7 @@ OC.L10N.register(
 	"Skip to navigation" : "Gå til navigation",
 	"Something went wrong." : "Noget gik galt.",
 	"Something went wrong. Please try again." : "Noget gik galt. Prøv igen.",
-	"Start" : "Starte",
+	"Start" : "Startdato",
 	"Starting…" : "Starter…",
 	"Starts" : "Starter",
 	"Status" : "Status",
