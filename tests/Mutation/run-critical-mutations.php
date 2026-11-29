@@ -148,6 +148,20 @@ $mutants = [
 		'repl' => 'if (false) {',
 		'tests' => 'SettingsServiceTest',
 	],
+	[
+		'name' => 'cost: negative amounts rejected again',
+		'file' => 'lib/Service/CostService.php',
+		'find' => "preg_match('/^-?\\d{1,15}\$/', \$amount) === 1",
+		'repl' => "preg_match('/^\\d{1,15}\$/', \$amount) === 1",
+		'tests' => 'CostServiceTest',
+	],
+	[
+		'name' => 'cost: magnitude bound removed (bigint/rollup overflow)',
+		'file' => 'lib/Service/CostService.php',
+		'find' => 'abs($amount) <= self::MAX_AMOUNT_CENTS',
+		'repl' => 'true',
+		'tests' => 'CostServiceTest',
+	],
 ];
 
 $killed = 0;

@@ -89,6 +89,20 @@ final class CostRollupTest extends TestCase
 		self::assertFalse(CostRollup::coversYear(null, '2026-12-31', 2027));
 	}
 
+	public function testNegativeEntriesNetAgainstBoundCosts(): void
+	{
+		// Credits (e.g. recurring incoming payments) reduce the annualized
+		// bound total and can even turn a bucket negative.
+		$r = CostRollup::rollupYear([
+			self::entry(50000, 'yearly'),
+			self::entry(-10000, 'monthly'), // −100.00 × 12
+		], 2027);
+		self::assertSame(50000 - 120000, $r['annual_cents']['EUR']);
+
+		$r = CostRollup::rollupYear([self::entry(-9900, 'once')], 2027);
+		self::assertSame(-9900, $r['once_cents']['EUR']);
+	}
+
 	public function testIntegerMathNoFloat(): void
 	{
 		$r = CostRollup::rollupYear([self::entry(333, 'monthly')], 2027);

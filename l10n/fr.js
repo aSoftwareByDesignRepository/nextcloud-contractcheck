@@ -397,6 +397,7 @@ OC.L10N.register(
 	"contractcheck" : "contractcheck",
 	"days" : "jours",
 	"e.g. 49,90" : "ex. 49,90",
+	"e.g. 49,90 or -10,00" : "ex. 49,90 ou -10,00",
 	"e.g. Office rent, printer lease" : "ex. Loyer de bureau, leasing d’imprimante",
 	"ends " : "se termine ",
 	"failed" : "échoué",

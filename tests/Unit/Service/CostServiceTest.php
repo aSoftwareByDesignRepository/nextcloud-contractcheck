@@ -44,7 +44,7 @@ final class CostServiceTest extends TestCase
 
 	public function testValidateRejectsNonIntegerCents(): void
 	{
-		foreach ([-1, 1.5, '2.9', '2e3', 'abc', null, true] as $bad) {
+		foreach ([1.5, '2.9', '2e3', 'abc', '-', '--5', '+5', '-1.5', '1 000', null, true] as $bad) {
 			try {
 				CostService::validate(['label' => 'x', 'amountCents' => $bad, 'currency' => 'EUR']);
 				self::fail('expected ValidationException for ' . var_export($bad, true));
@@ -52,6 +52,33 @@ final class CostServiceTest extends TestCase
 				self::assertArrayHasKey('amountCents', $e->getFields());
 			}
 		}
+	}
+
+	public function testValidateRejectsOutOfRangeCents(): void
+	{
+		// Over the bigint/rollup-safe ceiling — and beyond (int) string-cast
+		// saturation territory — so nothing silently becomes PHP_INT_MAX.
+		foreach ([PHP_INT_MAX, PHP_INT_MIN, '9999999999999999', '-9999999999999999'] as $bad) {
+			try {
+				CostService::validate(['label' => 'x', 'amountCents' => $bad, 'currency' => 'EUR']);
+				self::fail('expected ValidationException for ' . var_export($bad, true));
+			} catch (ValidationException $e) {
+				self::assertArrayHasKey('amountCents', $e->getFields());
+			}
+		}
+	}
+
+	public function testValidateAcceptsNegativeCents(): void
+	{
+		// Credits / recurring incoming payments net against bound costs.
+		$v = CostService::validate(['label' => 'x', 'amountCents' => -120000, 'currency' => 'EUR']);
+		self::assertSame(-120000, $v['amountCents']);
+
+		$v = CostService::validate(['label' => 'x', 'amountCents' => '-500', 'currency' => 'EUR']);
+		self::assertSame(-500, $v['amountCents']);
+
+		$v = CostService::validate(['label' => 'x', 'amountCents' => '-0', 'currency' => 'EUR']);
+		self::assertSame(0, $v['amountCents']);
 	}
 
 	public function testValidateAcceptsDigitStringCents(): void

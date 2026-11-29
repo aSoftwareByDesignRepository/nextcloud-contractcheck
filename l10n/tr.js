@@ -397,6 +397,7 @@ OC.L10N.register(
 	"contractcheck" : "contractcheck",
 	"days" : "gün",
 	"e.g. 49,90" : "örn. 49,90",
+	"e.g. 49,90 or -10,00" : "örn. 49,90 veya -10,00",
 	"e.g. Office rent, printer lease" : "örn. Ofis kirası, yazıcı kiralama",
 	"ends " : "bitiyor ",
 	"failed" : "başarısız",

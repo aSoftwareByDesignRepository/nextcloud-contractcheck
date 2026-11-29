@@ -22,6 +22,12 @@ use OCA\ContractCheck\Exception\ValidationException;
  */
 class CostService
 {
+	/**
+	 * |amount_cents| ceiling: ~10^15 keeps values inside signed bigint and
+	 * leaves the ×12 annualization headroom below int64 even for sums.
+	 */
+	public const MAX_AMOUNT_CENTS = 999_999_999_999_999;
+
 	public function __construct(
 		private readonly CostMapper $costs,
 		private readonly AuditService $audit,
@@ -162,15 +168,17 @@ class CostService
 		}
 
 		// Strict integer cents — no floats, no numeric strings with decimals.
+		// Negative amounts are credits (e.g. recurring incoming payments)
+		// and net against bound costs in the rollup.
 		$amount = $in['amountCents'] ?? null;
 		$amountCents = null;
-		if (is_int($amount) && $amount >= 0) {
+		if (is_int($amount) && abs($amount) <= self::MAX_AMOUNT_CENTS) {
 			$amountCents = $amount;
-		} elseif (is_string($amount) && preg_match('/^\d+$/', $amount) === 1) {
+		} elseif (is_string($amount) && preg_match('/^-?\d{1,15}$/', $amount) === 1) {
 			$amountCents = (int)$amount;
 		}
 		if ($amountCents === null) {
-			$fields['amountCents'] = 'integer cents ≥ 0 required';
+			$fields['amountCents'] = 'integer cents required';
 		}
 
 		$currency = is_string($in['currency'] ?? null) ? strtoupper(trim($in['currency'])) : '';

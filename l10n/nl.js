@@ -397,6 +397,7 @@ OC.L10N.register(
 	"contractcheck" : "contractcheck",
 	"days" : "dagen",
 	"e.g. 49,90" : "bijv. 49,90",
+	"e.g. 49,90 or -10,00" : "bijv. 49,90 of -10,00",
 	"e.g. Office rent, printer lease" : "bijv. kantoorhuur, printerlease",
 	"ends " : "loopt af ",
 	"failed" : "mislukt",

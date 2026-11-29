@@ -119,6 +119,43 @@ test.describe('contract lifecycle', () => {
 		await archiveContract(page, c.id)
 	})
 
+	test('negative cost entry via UI form nets against the bound total', async ({ page }) => {
+		await login(page, admin)
+		const title = uniqueTitle('Credit')
+		await page.goto('/apps/contractcheck/', { waitUntil: 'domcontentloaded' })
+		const c = await apiPost(page, '/api/contracts', {
+			title, type: 'rent', scope: 'org', status: 'draft',
+			startDate: '2026-01-01', endDate: '2028-12-31',
+			termKind: 'fixed', noticeValue: 3, noticeUnit: 'months',
+			noticeAnchor: 'contract_end', leadDays: [30],
+		})
+		// 1 200.00 €/month bound → 14 400.00 € annualized.
+		await apiPost(page, `/api/contracts/${c.id}/costs`, {
+			label: 'Monthly rent', amountCents: 120000, currency: 'EUR',
+			interval: 'monthly', validFrom: '2026-01-01',
+		})
+
+		await page.goto(`/apps/contractcheck/contracts/${c.id}`, { waitUntil: 'domcontentloaded' })
+		await expect(page.locator('#cc-detail-loading')).toBeHidden({ timeout: 15_000 })
+		await expect(page.locator('#cc-cost-form')).toBeVisible()
+
+		// A −10.00 €/month credit through the real form (parseAmount → API →
+		// render): label, minus amount in the table, and a netted rollup.
+		const form = page.locator('#cc-cost-form')
+		await form.locator('input[name="label"]').fill('Erstattung')
+		await form.locator('input[name="amount"]').fill('-10,00')
+		await form.locator('select[name="interval"]').selectOption('monthly')
+		await form.locator('button[type="submit"]').click()
+
+		const row = page.locator('#cc-d-costs-body tr', { hasText: 'Erstattung' })
+		await expect(row).toContainText(/[−-].{0,4}10[.,]00/, { timeout: 15_000 })
+		// 14 400.00 − 120.00 = 14 280.00 annualized — the credit is netted,
+		// not dropped or absolutized.
+		await expect(page.locator('#cc-d-rollup')).toContainText(/14[.,\s]?280/)
+
+		await archiveContract(page, c.id)
+	})
+
 	test('document picker: manager gets the wired control, viewer gets neither control nor wiring', async ({ page, browser }) => {
 		test.skip(!viewer, 'Requires NC_E2E_* credentials')
 		await login(page, admin)

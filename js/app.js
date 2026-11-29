@@ -469,8 +469,8 @@
 		} else {
 			v = v.replace(',', '.');
 		}
-		if (!/^\d+(\.\d{1,2})?$/.test(v)) return null;
-		return Math.round(parseFloat(v) * 100);
+		if (!/^-?\d+(\.\d{1,2})?$/.test(v)) return null;
+		return Math.round(parseFloat(v) * 100) + 0; // +0 normalizes -0
 	}
 
 	/* ---------- dialogs ---------- */

@@ -397,6 +397,7 @@ OC.L10N.register(
 	"contractcheck" : "contractcheck",
 	"days" : "天",
 	"e.g. 49,90" : "例如 49,90",
+	"e.g. 49,90 or -10,00" : "例如 49,90 或 -10,00",
 	"e.g. Office rent, printer lease" : "例如 办公室租金、打印机租赁",
 	"ends " : "结束于 ",
 	"failed" : "失败",

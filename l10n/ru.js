@@ -397,6 +397,7 @@ OC.L10N.register(
 	"contractcheck" : "contractcheck",
 	"days" : "дней",
 	"e.g. 49,90" : "напр. 49,90",
+	"e.g. 49,90 or -10,00" : "напр. 49,90 или -10,00",
 	"e.g. Office rent, printer lease" : "напр. Аренда офиса, лизинг принтера",
 	"ends " : "завершается ",
 	"failed" : "ошибка",

@@ -39,7 +39,7 @@ $contractId = (string)($_['contractId'] ?? '');
 				</table></div>
 				<form id="cc-cost-form" class="cc-inline-form" hidden novalidate>
 					<input type="text" name="label" class="cc-input" placeholder="<?php p($l->t('Label')); ?>" maxlength="255" required />
-					<input type="text" name="amount" class="cc-input cc-input--amount" placeholder="<?php p($l->t('e.g. 49,90')); ?>" required inputmode="decimal" aria-label="<?php p($l->t('Amount')); ?>" />
+					<input type="text" name="amount" class="cc-input cc-input--amount" placeholder="<?php p($l->t('e.g. 49,90 or -10,00')); ?>" required inputmode="text" aria-label="<?php p($l->t('Amount')); ?>" />
 					<input type="text" name="currency" class="cc-input cc-input--currency" value="EUR" maxlength="3" required aria-label="<?php p($l->t('Currency (ISO 4217)')); ?>" />
 					<select name="interval" class="cc-select">
 						<option value="monthly"><?php p($l->t('monthly')); ?></option>
