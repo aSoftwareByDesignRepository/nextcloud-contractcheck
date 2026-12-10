@@ -673,6 +673,8 @@
 
 	#app-content.cc-app .cc-table.cc-table--responsive thead {
 		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: 0;
 		width: 1px;
 		height: 1px;
 		padding: 0;
@@ -697,15 +699,18 @@
 
 	#app-content.cc-app .cc-table.cc-table--responsive tbody td {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		align-items: baseline;
-		gap: var(--cc-space-4, 1rem);
+		gap: var(--cc-space-2, 0.5rem) var(--cc-space-4, 1rem);
 		padding: var(--cc-space-2, 0.5rem) 0;
 		border-bottom: 1px solid var(--cc-border, var(--color-border));
 		text-align: right;
 		max-width: none;
+		min-width: 0;
 		overflow: visible;
 		white-space: normal;
+		overflow-wrap: break-word;
 		text-overflow: clip;
 	}
 
@@ -716,10 +721,27 @@
 
 	#app-content.cc-app .cc-table.cc-table--responsive tbody td::before {
 		content: attr(data-label);
-		flex: 0 0 auto;
+		flex: 0 1 8rem;
+		min-width: 5rem;
 		text-align: left;
 		font-weight: 600;
 		color: var(--cc-muted, var(--color-text-maxcontrast));
+	}
+
+	#app-content.cc-app .cc-table.cc-table--responsive tbody td > * {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	#app-content.cc-app .cc-table.cc-table--responsive tbody td:not(.actions-cell):not(.cc-table-actions-col):not(.cc-table__actions) a {
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+
+	#app-content.cc-app .cc-table.cc-table--responsive tbody td .cc-badge {
+		flex: 0 1 auto;
+		white-space: normal;
+		overflow-wrap: break-word;
 	}
 
 	#app-content.cc-app .cc-table.cc-table--responsive tbody td.cc-table__actions {
@@ -728,8 +750,15 @@
 		text-align: left;
 	}
 
+	#app-content.cc-app .cc-table.cc-table--responsive tbody td.cc-table__actions::before {
+		flex: 0 0 auto;
+		min-width: 0;
+	}
+
 	#app-content.cc-app .cc-table.cc-table--responsive tbody td.cc-table__actions .cc-btn {
 		width: 100%;
+		box-sizing: border-box;
+		margin-inline-start: 0;
 		justify-content: center;
 		min-height: 44px;
 	}
@@ -759,6 +788,8 @@
 
 	#app-content.cc-app .table.cc-table--responsive thead {
 		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: 0;
 		width: 1px;
 		height: 1px;
 		padding: 0;
@@ -783,15 +814,18 @@
 
 	#app-content.cc-app .table.cc-table--responsive tbody td {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		align-items: baseline;
-		gap: var(--cc-space-4, 1rem);
+		gap: var(--cc-space-2, 0.5rem) var(--cc-space-4, 1rem);
 		padding: var(--cc-space-2, 0.5rem) 0;
 		border-bottom: 1px solid var(--cc-border, var(--color-border));
 		text-align: right;
 		max-width: none;
+		min-width: 0;
 		overflow: visible;
 		white-space: normal;
+		overflow-wrap: break-word;
 		text-overflow: clip;
 	}
 
@@ -802,14 +836,32 @@
 
 	#app-content.cc-app .table.cc-table--responsive tbody td::before {
 		content: attr(data-label);
-		flex: 0 0 auto;
+		flex: 0 1 8rem;
+		min-width: 5rem;
 		text-align: left;
 		font-weight: 600;
 		color: var(--cc-muted, var(--color-text-maxcontrast));
 	}
 
+	#app-content.cc-app .table.cc-table--responsive tbody td > * {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	#app-content.cc-app .table.cc-table--responsive tbody td:not(.actions-cell):not(.cc-table-actions-col):not(.cc-table__actions) a {
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+
+	#app-content.cc-app .table.cc-table--responsive tbody td .cc-badge {
+		flex: 0 1 auto;
+		white-space: normal;
+		overflow-wrap: break-word;
+	}
+
 	#app-content.cc-app .table.cc-table--responsive tbody td.description-cell,
 	#app-content.cc-app .table.cc-table--responsive tbody td.reason-cell,
+	#app-content.cc-app .table.cc-table--responsive tbody td.cc-table__actions,
 	#app-content.cc-app .table.cc-table--responsive tbody td.actions-cell,
 	#app-content.cc-app .table.cc-table--responsive tbody td.admin-ot-audit__actions,
 	#app-content.cc-app .table.cc-table--responsive tbody td.admin-tariff-rules__row-actions,
@@ -817,6 +869,12 @@
 		flex-direction: column;
 		align-items: stretch;
 		text-align: left;
+	}
+
+	#app-content.cc-app .table.cc-table--responsive tbody td.cc-table__actions::before,
+	#app-content.cc-app .table.cc-table--responsive tbody td.actions-cell::before {
+		flex: 0 0 auto;
+		min-width: 0;
 	}
 
 	#app-content.cc-app .table.cc-table--responsive tbody td.actions-cell .cc-table-actions {
@@ -831,6 +889,8 @@
 	#app-content.cc-app .table.cc-table--responsive tbody td.admin-tariff-rules__row-actions .btn,
 	#app-content.cc-app .table.cc-table--responsive tbody td.layer-card__history-actions .btn {
 		width: 100%;
+		box-sizing: border-box;
+		margin-inline-start: 0;
 		justify-content: center;
 		min-height: 44px;
 	}

@@ -49,14 +49,14 @@
 		var titleTd = CC.el('td', { 'data-label': colLbl[0] });
 		var link = CC.el('a', { href: CC.appBase() + '/contracts/' + c.id, class: 'cc-link' });
 		link.appendChild(CC.el('strong', { text: c.title }));
-		if (c.refNo) link.appendChild(CC.el('span', { class: 'cc-muted', text: ' · ' + c.refNo }));
 		titleTd.appendChild(link);
+		if (c.refNo) titleTd.appendChild(CC.el('span', { class: 'cc-muted cc-table__ref', text: c.refNo }));
 		row.appendChild(titleTd);
-		row.appendChild(CC.el('td', { 'data-label': colLbl[1], text: c.partnerName || '—' }));
+		row.appendChild(CC.el('td', { 'data-label': colLbl[1] }, [CC.el('span', { class: 'cc-table-text', text: c.partnerName || '—' })]));
 		var stTd = CC.el('td', { 'data-label': colLbl[2] });
 		stTd.appendChild(CC.statusBadge(c.status));
 		row.appendChild(stTd);
-		row.appendChild(CC.el('td', { 'data-label': colLbl[3], class: 'cc-nowrap', text: CC.fmtDate(c.endDate) }));
+		row.appendChild(CC.el('td', { 'data-label': colLbl[3], class: 'cc-nowrap' }, [CC.el('span', { class: 'cc-table-text', text: CC.fmtDate(c.endDate) })]));
 		var cbTd = CC.el('td', { 'data-label': colLbl[4] });
 		if (missed) {
 			cbTd.appendChild(CC.el('span', { class: 'cc-muted', text: t('missed → ') + CC.fmtDate(d.effectiveAt) + ' ' }));
@@ -69,7 +69,7 @@
 		}
 		row.appendChild(cbTd);
 		if (CC.role.costViewer) {
-			row.appendChild(CC.el('td', { 'data-label': colLbl[5], class: 'cc-num', text: CC.fmtRollup(c.costs) }));
+			row.appendChild(CC.el('td', { 'data-label': colLbl[5], class: 'cc-num' }, [CC.el('span', { class: 'cc-table-text', text: CC.fmtRollup(c.costs) })]));
 		}
 		var openTd = CC.el('td', { 'data-label': colLbl[6], class: 'cc-table__actions' });
 		openTd.appendChild(CC.el('a', {

@@ -10,10 +10,10 @@
 		body.innerHTML = '';
 		rows.forEach(function (r) {
 			var tr = CC.el('tr', {});
-			tr.appendChild(CC.el('td', { 'data-label': colLbl[0], text: labelFn(r) }));
-			tr.appendChild(CC.el('td', { 'data-label': colLbl[1], class: 'cc-num', text: String(r.contracts) }));
-			tr.appendChild(CC.el('td', { 'data-label': colLbl[2], class: 'cc-num', text: CC.fmtCentsMap(r.annual_cents) }));
-			tr.appendChild(CC.el('td', { 'data-label': colLbl[3], class: 'cc-num', text: CC.fmtCentsMap(r.once_cents) }));
+			tr.appendChild(CC.el('td', { 'data-label': colLbl[0] }, [CC.el('span', { class: 'cc-table-text', text: labelFn(r) })]));
+			tr.appendChild(CC.el('td', { 'data-label': colLbl[1], class: 'cc-num' }, [CC.el('span', { class: 'cc-table-text', text: String(r.contracts) })]));
+			tr.appendChild(CC.el('td', { 'data-label': colLbl[2], class: 'cc-num' }, [CC.el('span', { class: 'cc-table-text', text: CC.fmtCentsMap(r.annual_cents) })]));
+			tr.appendChild(CC.el('td', { 'data-label': colLbl[3], class: 'cc-num' }, [CC.el('span', { class: 'cc-table-text', text: CC.fmtCentsMap(r.once_cents) })]));
 			body.appendChild(tr);
 		});
 		return body;
@@ -45,7 +45,7 @@
 				text: c.title
 			}));
 			tr.appendChild(td);
-			tr.appendChild(CC.el('td', { 'data-label': colLbl[1], class: 'cc-num', text: CC.fmtRollup(c.costs) }));
+			tr.appendChild(CC.el('td', { 'data-label': colLbl[1], class: 'cc-num' }, [CC.el('span', { class: 'cc-table-text', text: CC.fmtRollup(c.costs) })]));
 			body.appendChild(tr);
 		});
 		empty.hidden = rows.length > 0;
@@ -64,11 +64,11 @@
 		body.innerHTML = '';
 		(res.rows || []).forEach(function (r) {
 			var tr = CC.el('tr', {});
-			tr.appendChild(CC.el('td', { 'data-label': colLbl[0], text: r.key === '' ? t('(no cost center)') : r.key }));
-			tr.appendChild(CC.el('td', { 'data-label': colLbl[1], class: 'cc-num', text: String(r.contracts) }));
-			tr.appendChild(CC.el('td', { 'data-label': colLbl[2], class: 'cc-num', text: CC.fmtRollupParts(r) }));
+			tr.appendChild(CC.el('td', { 'data-label': colLbl[0] }, [CC.el('span', { class: 'cc-table-text', text: r.key === '' ? t('(no cost center)') : r.key })]));
+			tr.appendChild(CC.el('td', { 'data-label': colLbl[1], class: 'cc-num' }, [CC.el('span', { class: 'cc-table-text', text: String(r.contracts) })]));
+			tr.appendChild(CC.el('td', { 'data-label': colLbl[2], class: 'cc-num' }, [CC.el('span', { class: 'cc-table-text', text: CC.fmtRollupParts(r) })]));
 			var planned = r.planned_cents;
-			tr.appendChild(CC.el('td', { 'data-label': colLbl[3], class: 'cc-num', text: planned === null || planned === undefined ? '—' : CC.fmtCents(planned, 'EUR') }));
+			tr.appendChild(CC.el('td', { 'data-label': colLbl[3], class: 'cc-num' }, [CC.el('span', { class: 'cc-table-text', text: planned === null || planned === undefined ? '—' : CC.fmtCents(planned, 'EUR') })]));
 			var diffTd = CC.el('td', { 'data-label': colLbl[4], class: 'cc-num' });
 			var curs = r.annual_cents ? Object.keys(r.annual_cents) : [];
 			var eurOnly = curs.length === 0 || (curs.length === 1 && curs[0] === 'EUR');

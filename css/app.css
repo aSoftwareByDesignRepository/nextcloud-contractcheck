@@ -442,6 +442,22 @@
 	overflow-wrap: normal;
 }
 
+#app-content.cc-app .cc-table .cc-table__ref {
+	display: block;
+	max-width: 100%;
+}
+
+@media (min-width: 769px) {
+	#app-content.cc-app .cc-table th,
+	#app-content.cc-app .cc-table td {
+		padding-inline: var(--cc-space-3);
+	}
+
+	#app-content.cc-app .cc-table td:first-child {
+		width: 8rem;
+	}
+}
+
 #app-content.cc-app .cc-table tbody tr:last-child td { border-bottom: none; }
 #app-content.cc-app .cc-table tbody tr:hover { background: var(--cc-bg-soft); }
 #app-content.cc-app .cc-table--compact td,

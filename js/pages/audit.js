@@ -24,7 +24,7 @@
 				body.innerHTML = '';
 				list.forEach(function (ev) {
 					var tr = CC.el('tr', {});
-					tr.appendChild(CC.el('td', { 'data-label': colLbl[0], class: 'cc-nowrap', text: (ev.createdAt || '').slice(0, 16).replace('T', ' ') }));
+					tr.appendChild(CC.el('td', { 'data-label': colLbl[0], class: 'cc-nowrap' }, [CC.el('span', { class: 'cc-table-text', text: (ev.createdAt || '').slice(0, 16).replace('T', ' ') })]));
 					var evTd = CC.el('td', { 'data-label': colLbl[1] });
 					evTd.appendChild(CC.el('span', { class: 'cc-badge cc-badge--neutral', text: CC.enumLabel('event', ev.event) }));
 					tr.appendChild(evTd);
@@ -39,7 +39,7 @@
 						cTd.textContent = '—';
 					}
 					tr.appendChild(cTd);
-					tr.appendChild(CC.el('td', { 'data-label': colLbl[3], text: ev.actorUid || '—' }));
+					tr.appendChild(CC.el('td', { 'data-label': colLbl[3] }, [CC.el('span', { class: 'cc-table-text', text: ev.actorUid || '—' })]));
 					body.appendChild(tr);
 				});
 				if (list.length === 0) {

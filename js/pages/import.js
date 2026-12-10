@@ -47,9 +47,9 @@
 				var errLabels = CC.colLabels(document.getElementById('cc-import-errors'));
 				errors.forEach(function (err) {
 					var tr = CC.el('tr', {});
-					tr.appendChild(CC.el('td', { 'data-label': errLabels[0] || '', text: String(err.line) }));
-					tr.appendChild(CC.el('td', { 'data-label': errLabels[1] || '', text: err.field || '—' }));
-					tr.appendChild(CC.el('td', { 'data-label': errLabels[2] || '', text: err.message }));
+					tr.appendChild(CC.el('td', { 'data-label': errLabels[0] || '' }, [CC.el('span', { class: 'cc-table-text', text: String(err.line) })]));
+					tr.appendChild(CC.el('td', { 'data-label': errLabels[1] || '' }, [CC.el('span', { class: 'cc-table-text', text: err.field || '—' })]));
+					tr.appendChild(CC.el('td', { 'data-label': errLabels[2] || '' }, [CC.el('span', { class: 'cc-table-text', text: err.message })]));
 					body.appendChild(tr);
 				});
 				table.hidden = errors.length === 0;
@@ -60,9 +60,9 @@
 				var wLabels = CC.colLabels(document.getElementById('cc-import-warnings'));
 				warnings.forEach(function (w) {
 					var tr = CC.el('tr', {});
-					tr.appendChild(CC.el('td', { 'data-label': wLabels[0] || '', text: String(w.line) }));
-					tr.appendChild(CC.el('td', { 'data-label': wLabels[1] || '', text: w.field || '—' }));
-					tr.appendChild(CC.el('td', { 'data-label': wLabels[2] || '', text: w.message }));
+					tr.appendChild(CC.el('td', { 'data-label': wLabels[0] || '' }, [CC.el('span', { class: 'cc-table-text', text: String(w.line) })]));
+					tr.appendChild(CC.el('td', { 'data-label': wLabels[1] || '' }, [CC.el('span', { class: 'cc-table-text', text: w.field || '—' })]));
+					tr.appendChild(CC.el('td', { 'data-label': wLabels[2] || '' }, [CC.el('span', { class: 'cc-table-text', text: w.message })]));
 					wBody.appendChild(tr);
 				});
 				wTable.hidden = warnings.length === 0;

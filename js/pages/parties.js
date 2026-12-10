@@ -20,8 +20,8 @@
 	function row(p) {
 		var tr = CC.el('tr', {});
 		tr.appendChild(CC.el('td', { 'data-label': colLbl[0] }, [CC.el('strong', { text: p.name })]));
-		tr.appendChild(CC.el('td', { 'data-label': colLbl[1], text: p.contactName || '—' }));
-		tr.appendChild(CC.el('td', { 'data-label': colLbl[2], text: p.contactEmail || '—' }));
+		tr.appendChild(CC.el('td', { 'data-label': colLbl[1] }, [CC.el('span', { class: 'cc-table-text', text: p.contactName || '—' })]));
+		tr.appendChild(CC.el('td', { 'data-label': colLbl[2] }, [CC.el('span', { class: 'cc-table-text', text: p.contactEmail || '—' })]));
 		var st = CC.el('td', { 'data-label': colLbl[3] });
 		st.appendChild(CC.el('span', {
 			class: 'cc-badge ' + (p.archived ? 'cc-badge--neutral' : 'cc-badge--success'),

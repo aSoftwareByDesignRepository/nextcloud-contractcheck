@@ -277,9 +277,9 @@
 			body.innerHTML = '';
 			(c.costEntries || []).forEach(function (entry) {
 				var row = CC.el('tr', {});
-				row.appendChild(CC.el('td', { 'data-label': colLbl[0], text: entry.label }));
-				row.appendChild(CC.el('td', { 'data-label': colLbl[1], class: 'cc-num', text: CC.fmtCents(entry.amountCents, entry.currency) }));
-				row.appendChild(CC.el('td', { 'data-label': colLbl[2], class: 'cc-nowrap', text: CC.enumLabel('interval', entry.interval) }));
+				row.appendChild(CC.el('td', { 'data-label': colLbl[0] }, [CC.el('span', { class: 'cc-table-text', text: entry.label })]));
+				row.appendChild(CC.el('td', { 'data-label': colLbl[1], class: 'cc-num' }, [CC.el('span', { class: 'cc-table-text', text: CC.fmtCents(entry.amountCents, entry.currency) })]));
+				row.appendChild(CC.el('td', { 'data-label': colLbl[2], class: 'cc-nowrap' }, [CC.el('span', { class: 'cc-table-text', text: CC.enumLabel('interval', entry.interval) })]));
 				var td = CC.el('td', { 'data-label': colLbl[3], class: 'cc-table__actions' });
 				if (c.canEdit) {
 					var del = CC.el('button', {
