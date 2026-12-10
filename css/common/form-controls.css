@@ -249,6 +249,38 @@
 	-webkit-appearance: auto;
 }
 
+/* Native picker chrome is user-facing chrome too — partial resync of the
+   canonical check-shell file-input block; size and align it with the family
+   button recipe instead of leaving browser-default chrome floating mid-row. */
+#content.app-contractcheck #app-content input[type="file"]::file-selector-button {
+	box-sizing: border-box;
+	min-height: var(--cc-touch, 44px);
+	padding: 0 var(--cc-space-3, 0.75rem);
+	margin-inline-end: var(--cc-space-2, 0.5rem);
+	border: 1px solid var(--cc-form-border, var(--color-border-maxcontrast, var(--color-border)));
+	border-radius: var(--cc-radius-sm, 6px);
+	background-color: var(--color-main-background);
+	color: var(--cc-form-fg);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+#content.app-contractcheck #app-content input[type="file"]::file-selector-button:hover {
+	background-color: var(--color-background-hover);
+	border-color: var(--color-primary-element);
+}
+
+#content.app-contractcheck #app-content input[type="file"]::file-selector-button:active {
+	background-color: var(--color-background-dark, var(--color-background-hover));
+}
+
+#content.app-contractcheck #app-content input[type="file"]:focus-visible {
+	outline: var(--cc-focus, 3px solid var(--color-primary-element));
+	outline-offset: var(--cc-focus-offset, 2px);
+}
+
 /* Filter / form labels — field-grid gap owns spacing (no extra margin-bottom) */
 #content.app-contractcheck #app-content .form-label,
 #content.app-contractcheck #app-content .cc-field label,
