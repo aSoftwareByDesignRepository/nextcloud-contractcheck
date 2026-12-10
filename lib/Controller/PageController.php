@@ -203,6 +203,10 @@ class PageController extends Controller
 
 		AssetRegistrar::register($page === 'contract-detail' || $page === 'contract-form' ? 'contract' : $page);
 
+		if ($page === 'import') {
+			Util::addStyle(Application::APP_ID, 'common/file-drop');
+			Util::addScript(Application::APP_ID, 'common/file-drop');
+		}
 		$section = (string)($extra['section'] ?? '');
 		if ($page === 'settings' && $section === 'transfer') {
 			// The shared transfer pack (js/transfer.js) sits at js/ root,

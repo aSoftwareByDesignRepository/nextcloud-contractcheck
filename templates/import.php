@@ -15,8 +15,15 @@
 			</p>
 			<form id="cc-import-form" class="cc-form" enctype="multipart/form-data" novalidate>
 				<div class="cc-field">
-					<label class="cc-label" for="cc-import-file"><?php p($l->t('CSV file')); ?></label>
-					<input type="file" id="cc-import-file" name="file" accept=".csv,text/csv" required />
+					<label class="cc-label" id="cc-import-file-label" for="cc-import-file"><?php p($l->t('CSV file')); ?></label>
+					<div class="cc-file-drop" data-file-drop data-file-drop-input="cc-import-file"
+						role="button" tabindex="0"
+						aria-labelledby="cc-import-file-label" aria-describedby="cc-import-file-name">
+						<svg class="cc-file-drop__icon" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+						<span class="cc-file-drop__title"><?php p($l->t('Click to choose a CSV file')); ?></span>
+						<span class="cc-file-drop__subtitle" id="cc-import-file-name" data-file-drop-name role="status" aria-live="polite"><?php p($l->t('or drag and drop here')); ?></span>
+					</div>
+					<input type="file" id="cc-import-file" name="file" accept=".csv,text/csv" required class="cc-visually-hidden" tabindex="-1" />
 				</div>
 				<div class="cc-form-actions">
 					<button type="submit" class="cc-btn cc-btn--primary" id="cc-import-submit"><?php p($l->t('Import')); ?></button>
