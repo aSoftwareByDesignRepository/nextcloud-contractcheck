@@ -95,6 +95,7 @@ Eine deterministische Fristen-Engine rechnet den nächsten Kündigungstermin fü
 	</commands>
 	<repair-steps>
 		<pre-migration>
+			<step>OCA\ContractCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\ContractCheck\Repair\BackupBeforeUpdate</step>
 		</pre-migration>
 		<install>

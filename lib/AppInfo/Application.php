@@ -28,6 +28,7 @@ use OCP\IConfig;
 use OCP\IDBConnection;
 use OCP\Lock\ILockingProvider;
 use Psr\Log\LoggerInterface;
+use OCA\ContractCheck\Repair\VerifyDeployedTree;
 
 class Application extends App implements IBootstrap
 {
@@ -40,6 +41,9 @@ class Application extends App implements IBootstrap
 
 	public function register(IRegistrationContext $context): void
 	{
+		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
+			return new VerifyDeployedTree();
+		});
 		// Repair steps — every FQCN in info.xml <repair-steps> MUST be
 		// registered here with all required constructor args, or
 		// `occ upgrade` stalls resolving the step (family DI rule).
