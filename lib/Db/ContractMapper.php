@@ -31,7 +31,7 @@ class ContractMapper extends QBMapper
 		try {
 			return $this->findEntity($qb);
 		} catch (\Throwable) {
-			throw new NotFoundException('Contract not found');
+			throw new NotFoundException('Contract not found'); // l10n-ok — uniform-404 collapse
 		}
 	}
 

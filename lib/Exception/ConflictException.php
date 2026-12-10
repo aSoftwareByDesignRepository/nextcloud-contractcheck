@@ -15,7 +15,7 @@ namespace OCA\ContractCheck\Exception;
  */
 class ConflictException extends \RuntimeException
 {
-	public function __construct(string $message = 'The record changed in the meantime. Reload and try again.')
+	public function __construct(string $message = 'This record changed in the meantime. Reload and try again.')
 	{
 		parent::__construct($message);
 	}

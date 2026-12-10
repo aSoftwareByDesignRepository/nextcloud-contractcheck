@@ -96,7 +96,7 @@ final class ContractValidator
 			? $renewalUnit : null;
 		if ($out['termKind'] === DeadlineEngine::TERM_AUTO_RENEW) {
 			if ($out['renewalValue'] === null || $out['renewalValue'] < 1 || $out['renewalValue'] > self::MAX_RENEWAL_MONTHS) {
-				$fields['renewalValue'] = 'required (1–' . self::MAX_RENEWAL_MONTHS . ')';
+				$fields['renewalValue'] = 'required (1–600)';
 			}
 			if ($out['renewalUnit'] === null) {
 				$fields['renewalUnit'] = 'required';
@@ -135,7 +135,7 @@ final class ContractValidator
 		}
 		if ($out['termKind'] === DeadlineEngine::TERM_INDEFINITE
 			&& $out['noticeAnchor'] === DeadlineEngine::ANCHOR_CONTRACT_END) {
-			$fields['noticeAnchor'] = 'contract_end is meaningless for indefinite contracts';
+			$fields['noticeAnchor'] = 'contract end is meaningless for indefinite contracts';
 		}
 
 		// Term/date coherence (spec §9.5 CONTRACT_DATES).
@@ -266,14 +266,14 @@ final class ContractValidator
 			return $default;
 		}
 		if (count($v) > self::MAX_LEAD_DAYS) {
-			$fields['leadDays'] = 'at most ' . self::MAX_LEAD_DAYS . ' lead days';
+			$fields['leadDays'] = 'at most 10 lead days';
 
 			return $default;
 		}
 		$out = [];
 		foreach ($v as $d) {
 			if (!is_int($d) || $d < 0 || $d > self::MAX_LEAD_DAY) {
-				$fields['leadDays'] = 'days must be integers between 0 and ' . self::MAX_LEAD_DAY;
+				$fields['leadDays'] = 'days must be integers between 0 and 3650';
 
 				return $default;
 			}

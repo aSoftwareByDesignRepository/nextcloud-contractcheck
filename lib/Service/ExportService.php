@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace OCA\ContractCheck\Service;
 
 use OCA\ContractCheck\Domain\CsvBuilder;
+use OCP\IL10N;
 
 /**
  * CSV + PDF exports of the contract register.
@@ -25,6 +26,7 @@ class ExportService
 		private readonly DeadlineService $deadlines,
 		private readonly AccessService $access,
 		private readonly Clock $clock,
+		private readonly IL10N $l10n,
 	) {
 	}
 
@@ -32,11 +34,16 @@ class ExportService
 	{
 		$rows = $this->exportRows($uid);
 		$withCosts = $this->access->canViewCosts($uid);
-		$headers = ['Ref', 'Title', 'Type', 'Partner', 'Owner', 'Scope', 'Status',
-			'Start', 'End', 'Term', 'Cancel by', 'Effective', 'Cost center', 'Tags'];
+		$headers = [
+			$this->l10n->t('Reference no.'), $this->l10n->t('Title'), $this->l10n->t('Type'),
+			$this->l10n->t('Partner'), $this->l10n->t('Owner'), $this->l10n->t('Visibility'),
+			$this->l10n->t('Status'), $this->l10n->t('Start'), $this->l10n->t('End'),
+			$this->l10n->t('Term'), $this->l10n->t('Cancel by'), $this->l10n->t('Effective at'),
+			$this->l10n->t('Cost center'), $this->l10n->t('Tags'),
+		];
 		if ($withCosts) {
-			$headers[] = 'Annual costs';
-			$headers[] = 'Currency';
+			$headers[] = $this->l10n->t('Costs per year');
+			$headers[] = $this->l10n->t('Currency (ISO 4217)');
 		}
 		$csvRows = [];
 		foreach ($rows as $r) {
@@ -72,10 +79,13 @@ class ExportService
 	{
 		$rows = $this->exportRows($uid);
 		$withCosts = $this->access->canViewCosts($uid);
-		$columns = ['Ref', 'Title', 'Partner', 'Status', 'End', 'Cancel by'];
+		$columns = [
+			$this->l10n->t('Ref'), $this->l10n->t('Title'), $this->l10n->t('Partner'),
+			$this->l10n->t('Status'), $this->l10n->t('End'), $this->l10n->t('Cancel by'),
+		];
 		$widths = [0.10, 0.30, 0.20, 0.10, 0.13, 0.17];
 		if ($withCosts) {
-			$columns[] = 'Annual';
+			$columns[] = $this->l10n->t('Annual');
 			$widths = [0.09, 0.25, 0.17, 0.09, 0.12, 0.15, 0.13];
 		}
 		$pdfRows = [];
@@ -98,12 +108,12 @@ class ExportService
 
 		return SimplePdfBuilder::buildStatement([
 			'brand' => 'ContractCheck',
-			'title' => 'Contract register',
+			'title' => $this->l10n->t('Contract register'),
 			'columns' => $columns,
 			'colWidths' => $widths,
 			'rows' => $pdfRows,
 			'totals' => [],
-			'note' => 'Generated ' . $this->clock->now()->format('Y-m-d H:i'),
+			'note' => $this->l10n->t('Generated %s', [$this->clock->now()->format('Y-m-d H:i')]),
 		]);
 	}
 

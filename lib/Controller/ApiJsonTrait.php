@@ -34,15 +34,46 @@ trait ApiJsonTrait
 		return new JSONResponse(['success' => true, 'data' => $data], $status, [], JSON_INVALID_UTF8_SUBSTITUTE);
 	}
 
+	protected function apiL10n(): ?\OCP\IL10N
+	{
+		return null;
+	}
+
+	protected function apiText(string $text): string
+	{
+		if ($text === '') {
+			return $text;
+		}
+		try {
+			$l10n = $this->apiL10n() ?? \OCP\Util::getL10N('contractcheck');
+			return $l10n->t($text);
+		} catch (\Throwable) {
+			return $text;
+		}
+	}
+
+	/**
+	 * @param array<string, string> $fields
+	 * @return array<string, string>
+	 */
+	protected function apiFields(array $fields): array
+	{
+		foreach ($fields as $key => $value) {
+			$fields[$key] = $this->apiText($value);
+		}
+		return $fields;
+	}
+
 	/**
 	 * @param array<string, string> $fields
 	 */
 	protected function fail(string $error, string $message, array $fields = [], int $status = Http::STATUS_BAD_REQUEST): JSONResponse
 	{
+		$fields = $this->apiFields($fields);
 		return new JSONResponse([
 			'success' => false,
 			'error' => $error,
-			'message' => $message,
+			'message' => $this->apiText($message),
 			'fields' => $fields === [] ? new \stdClass() : $fields,
 		], $status, [], JSON_INVALID_UTF8_SUBSTITUTE);
 	}
@@ -72,7 +103,7 @@ trait ApiJsonTrait
 		// Unique-index races (concurrent snapshot/audit/link writes that lose
 		// the index) are retryable conflicts — never a bare 500.
 		if ($e instanceof DbException && $e->getReason() === DbException::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
-			return $this->fail('CONFLICT', 'Write conflict — reload and retry.', [], Http::STATUS_CONFLICT);
+			return $this->fail('CONFLICT', 'This record changed in the meantime. Reload and try again.', [], Http::STATUS_CONFLICT);
 		}
 
 		return $this->fail('SERVER_ERROR', 'Unexpected error', [], Http::STATUS_INTERNAL_SERVER_ERROR);

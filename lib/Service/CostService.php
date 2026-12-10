@@ -79,7 +79,7 @@ class CostService
 	public function rollupGrouped(array $contracts, string $groupBy, int $year): array
 	{
 		if (!in_array($groupBy, ['contract', 'type', 'costCenter'], true)) {
-			throw ValidationException::field('GROUPBY_INVALID', 'groupBy', 'unknown grouping');
+			throw ValidationException::field('GROUPBY_INVALID', 'groupBy', 'Unknown grouping');
 		}
 		$ids = array_map(static fn ($c) => $c->getId(), $contracts);
 		$rollups = $this->rollupsForContracts($ids, $year);
@@ -137,7 +137,7 @@ class CostService
 	{
 		$cost = $this->costs->find($costId);
 		if ($cost->getContractId() !== $contractId) {
-			throw new NotFoundException('Cost not found'); // foreign-contract id → uniform 404
+			throw new NotFoundException('Cost not found'); // l10n-ok — uniform-404 collapse; foreign-contract id
 		}
 		$v = self::validate($data);
 		$this->apply($cost, $v);
@@ -150,7 +150,7 @@ class CostService
 	public function delete(int $contractId, int $costId, string $actorUid): void
 	{
 		if ($this->costs->deleteForContract($costId, $contractId) !== 1) {
-			throw new NotFoundException('Cost not found');
+			throw new NotFoundException('Cost not found'); // l10n-ok — uniform-404 collapse
 		}
 		$this->audit->record($contractId, 'cost_removed', $actorUid, ['costId' => $costId]);
 	}
@@ -195,7 +195,7 @@ class CostService
 		$from = self::ndate($in['validFrom'] ?? null, 'validFrom', $fields);
 		$to = self::ndate($in['validTo'] ?? null, 'validTo', $fields);
 		if ($from !== null && $to !== null && DateMath::compare($to, $from) < 0) {
-			$fields['validTo'] = 'before valid from';
+			$fields['validTo'] = 'before the valid-from date';
 		}
 
 		if ($fields !== []) {

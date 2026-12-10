@@ -14,6 +14,7 @@ use OCA\ContractCheck\Service\CsrfTokenValidator;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Middleware;
+use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IUserSession;
 
@@ -39,6 +40,7 @@ class SessionCsrfMiddleware extends Middleware
 		private IRequest $request,
 		private IUserSession $userSession,
 		private CsrfTokenValidator $csrfTokenValidator,
+		private IL10N $l10n,
 	) {
 	}
 
@@ -87,7 +89,7 @@ class SessionCsrfMiddleware extends Middleware
 			[
 				'success' => false,
 				'error' => 'CSRF_FAILED',
-				'message' => 'Session check failed — reload the page and retry.',
+				'message' => $this->l10n->t('Session check failed — reload the page and retry.'),
 				'fields' => new \stdClass(),
 			],
 			Http::STATUS_PRECONDITION_FAILED,

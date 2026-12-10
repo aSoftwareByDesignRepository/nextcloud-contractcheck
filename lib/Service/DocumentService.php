@@ -114,7 +114,7 @@ class DocumentService
 		$doc = $this->docs->find($docId);
 		$fileId = $doc->getFileId();
 		if ($this->docs->deleteForContract($docId, $contractId) !== 1) {
-			throw new NotFoundException('Document not found');
+			throw new NotFoundException('Document not found'); // l10n-ok — uniform-404 collapse
 		}
 		$this->audit->record($contractId, 'doc_unlinked', $actorUid, ['fileId' => $fileId]);
 	}

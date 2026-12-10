@@ -84,6 +84,7 @@ class Application extends App implements IBootstrap
 				$c->get(\OCP\IRequest::class),
 				$c->get(\OCP\IUserSession::class),
 				$c->get(\OCA\ContractCheck\Service\CsrfTokenValidator::class),
+				$c->get(\OCP\IL10N::class),
 			);
 		});
 		$context->registerMiddleware(\OCA\ContractCheck\Middleware\SessionCsrfMiddleware::class);

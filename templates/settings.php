@@ -117,9 +117,11 @@ $section = (string)($_['settingsSection'] ?? 'deadlines');
 			<a class="cc-btn cc-btn--primary" href="https://github.com/sponsors/aSoftwareByDesignRepository" target="_blank" rel="noopener noreferrer">
 				<?php print_unescaped(\OCA\ContractCheck\Service\IconCatalog::render('heart-handshake')); ?>
 				<?php p($l->t('GitHub Sponsors')); ?>
+				<span class="cc-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span>
 			</a>
 			<a class="cc-btn cc-btn--secondary" href="https://nextcloud.software-by-design.de/" target="_blank" rel="noopener noreferrer">
 				<?php p($l->t('Website')); ?>
+				<span class="cc-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span>
 			</a>
 		</div>
 		<h4><?php p($l->t('Commissioned features')); ?></h4>

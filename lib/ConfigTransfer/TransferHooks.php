@@ -43,7 +43,7 @@ final class TransferHooks implements ConfigTransferHooks
 		// The app's door-admin IS manager role — the transfer API collapses
 		// this denial into the uniform NOT_FOUND payload either way.
 		if (!$this->access->isManager($uid)) {
-			throw new ForbiddenException('Not a ContractCheck manager');
+			throw new ForbiddenException('Not a ContractCheck manager'); // l10n-ok — transfer API collapses to NOT_FOUND
 		}
 	}
 
@@ -170,21 +170,21 @@ final class TransferHooks implements ConfigTransferHooks
 		if (in_array($key, self::JSON_LIST_KEYS, true)) {
 			$decoded = json_decode($value, true, 16, JSON_THROW_ON_ERROR);
 			if (!is_array($decoded) || !array_is_list($decoded)) {
-				throw new ValidationException('SETTINGS_INVALID', 'Invalid list', [$key => 'must be a list']);
+				throw new ValidationException('SETTINGS_INVALID', 'Invalid list', [$key => 'must be a list']); // l10n-ok — reduced to a transfer error code
 			}
 			return [$key => $decoded];
 		}
 		if (in_array($key, self::JSON_MAP_KEYS, true)) {
 			$decoded = json_decode($value, true, 16, JSON_THROW_ON_ERROR);
 			if (!is_array($decoded)) {
-				throw new ValidationException('SETTINGS_INVALID', 'Invalid map', [$key => 'must be a map']);
+				throw new ValidationException('SETTINGS_INVALID', 'Invalid map', [$key => 'must be a map']); // l10n-ok — reduced to a transfer error code
 			}
 			return [$key => $decoded];
 		}
 		if (in_array($key, self::STRING_KEYS, true)) {
 			return [$key => $value];
 		}
-		throw new ValidationException('CC_UNKNOWN_KEY', 'Unknown transfer key', [$key => 'unknown setting']);
+		throw new ValidationException('CC_UNKNOWN_KEY', 'Unknown transfer key', [$key => 'unknown setting']); // l10n-ok — reduced to a transfer error code
 	}
 
 	/**

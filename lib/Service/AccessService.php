@@ -166,7 +166,7 @@ class AccessService
 	public function requireVisible(Contract $contract, string $uid): Contract
 	{
 		if (!$this->canSee($contract, $uid)) {
-			throw new NotFoundException('Contract not found');
+			throw new NotFoundException('Contract not found'); // l10n-ok — uniform-404 collapse
 		}
 
 		return $contract;
@@ -213,11 +213,11 @@ class AccessService
 			return; // owner optional → manager-group fallback covers alerts
 		}
 		if (!$this->userManager->userExists($ownerUid)) {
-			throw new NotFoundException('Owner not found'); // uniform 404, no oracle
+			throw new NotFoundException('Owner not found'); // l10n-ok — uniform 404, no existence oracle
 		}
 		if (!$this->isManager($actorUid) && $ownerUid !== $actorUid
 			&& !$this->sharesGroupWith($actorUid, $ownerUid)) {
-			throw new NotFoundException('Owner not found');
+			throw new NotFoundException('Owner not found'); // l10n-ok — uniform-404 collapse
 		}
 	}
 

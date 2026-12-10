@@ -15,6 +15,7 @@ use OCA\ContractCheck\Exception\NotFoundException;
 use OCA\ContractCheck\Exception\StateException;
 use OCA\ContractCheck\Exception\ValidationException;
 use OCP\AppFramework\Http;
+use OCP\IL10N;
 use PHPUnit\Framework\TestCase;
 
 final class ApiJsonTraitTest extends TestCase
@@ -38,6 +39,22 @@ final class ApiJsonTraitTest extends TestCase
 	private static function body($res): array
 	{
 		return $res->getData();
+	}
+
+	private function catalogL10n(string $locale): IL10N
+	{
+		$translations = json_decode(
+			(string)file_get_contents(__DIR__ . '/../../../l10n/' . $locale . '.json'),
+			true,
+			512,
+			JSON_THROW_ON_ERROR
+		)['translations'];
+		$l10n = $this->createMock(IL10N::class);
+		$l10n->method('t')->willReturnCallback(
+			static fn (string $text): string => (string)($translations[$text] ?? $text)
+		);
+
+		return $l10n;
 	}
 
 	public function testOkEnvelope(): void
@@ -85,6 +102,22 @@ final class ApiJsonTraitTest extends TestCase
 		$r = self::body($this->ctl->pubFromThrowable($e));
 		self::assertSame('VALIDATION', $r['error']);
 		self::assertSame(['title' => 'required'], $r['fields']);
+	}
+
+	public function testValidationMessageAndFieldsAreLocalizedAtWireBoundary(): void
+	{
+		$ctl = new class($this->catalogL10n('da')) {
+			use ApiJsonTrait;
+			public function __construct(private readonly IL10N $l10n) {}
+			protected function apiL10n(): ?IL10N { return $this->l10n; }
+			public function pubFromThrowable(\Throwable $e) { return $this->fromThrowable($e); }
+		};
+
+		$e = new ValidationException('VALIDATION', 'Please check the highlighted fields.', ['title' => 'required']);
+		$r = self::body($ctl->pubFromThrowable($e));
+
+		self::assertSame('Tjek de markerede felter.', $r['message']);
+		self::assertSame(['title' => 'Påkrævet'], $r['fields']);
 	}
 
 	public function testForbidden403(): void

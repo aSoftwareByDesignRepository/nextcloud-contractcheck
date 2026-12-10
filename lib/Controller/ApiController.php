@@ -33,6 +33,7 @@ use OCP\AppFramework\Http\DataDownloadResponse;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\Response;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IURLGenerator;
 use OCP\IUserSession;
@@ -73,15 +74,21 @@ class ApiController extends Controller
 		private readonly IURLGenerator $urlGenerator,
 		private readonly Clock $clock,
 		private readonly LoggerInterface $logger,
+		private readonly IL10N $l10n,
 	) {
 		parent::__construct($appName, $request);
+	}
+
+	protected function apiL10n(): ?IL10N
+	{
+		return $this->l10n;
 	}
 
 	private function uid(): string
 	{
 		$user = $this->userSession->getUser();
 		if ($user === null) {
-			throw new ForbiddenException('Login required');
+			throw new ForbiddenException('Login required'); // l10n-ok — collapsed to the canonical localized Access denied payload
 		}
 
 		return $user->getUID();
@@ -164,7 +171,7 @@ class ApiController extends Controller
 			}
 			$groupBy = $groupBy ?? 'contract';
 			if (!in_array($groupBy, ['contract', 'type', 'costCenter'], true)) {
-				return $this->fail('GROUPBY_INVALID', 'Unknown grouping', ['groupBy' => 'unknown grouping']);
+				return $this->fail('GROUPBY_INVALID', 'Unknown grouping', ['groupBy' => 'Unknown grouping']);
 			}
 			$contracts = $this->contracts->listForUser($uid, null, null, [], 500, 0);
 			$rows = $this->costs->rollupGrouped($contracts, $groupBy, $year ?? (int)$this->clock->now()->format('Y'));
@@ -492,7 +499,7 @@ class ApiController extends Controller
 	{
 		try {
 			if (!$this->access->isManager($this->uid())) {
-				throw new ForbiddenException('Manager role required');
+				throw new ForbiddenException('Manager role required'); // l10n-ok — collapsed to the canonical localized Access denied payload
 			}
 			return $this->ok($this->directory->searchUsers($q));
 		} catch (\Throwable $e) {
@@ -505,7 +512,7 @@ class ApiController extends Controller
 	{
 		try {
 			if (!$this->access->isManager($this->uid())) {
-				throw new ForbiddenException('Manager role required');
+				throw new ForbiddenException('Manager role required'); // l10n-ok — collapsed to the canonical localized Access denied payload
 			}
 			return $this->ok($this->directory->searchGroups($q));
 		} catch (\Throwable $e) {
@@ -518,7 +525,7 @@ class ApiController extends Controller
 	{
 		try {
 			if (!$this->access->isManager($this->uid())) {
-				throw new ForbiddenException('Manager role required');
+				throw new ForbiddenException('Manager role required'); // l10n-ok — collapsed to the canonical localized Access denied payload
 			}
 			return $this->ok($this->files->search($this->uid(), $q));
 		} catch (\Throwable $e) {
@@ -563,12 +570,12 @@ class ApiController extends Controller
 		try {
 			$uid = $this->uid();
 			if (!$this->access->isManager($uid)) {
-				throw new ForbiddenException('Manager role required');
+				throw new ForbiddenException('Manager role required'); // l10n-ok — collapsed to the canonical localized Access denied payload
 			}
 			$params = $this->request->getParams();
 			$version = $this->paramVersion($params['version'] ?? null);
 			if ($version === null) {
-				return $this->fail('CONFLICT', 'Missing settings version — reload and retry.', [], Http::STATUS_CONFLICT);
+				return $this->fail('CONFLICT', 'This record changed in the meantime. Reload and try again.', [], Http::STATUS_CONFLICT);
 			}
 			$this->settings->save(is_array($params['settings'] ?? null) ? $params['settings'] : [], $version);
 
@@ -617,7 +624,7 @@ class ApiController extends Controller
 			return new DataDownloadResponse($csv, 'contractcheck-contracts.csv', 'text/csv; charset=utf-8');
 		} catch (\Throwable $e) {
 			$this->logger->error('ApiController::exportCsv failed: ' . $e->getMessage(), ['exception' => $e]);
-			return new JSONResponse(['success' => false, 'error' => 'SERVER_ERROR', 'message' => 'Export failed', 'fields' => new \stdClass()], Http::STATUS_INTERNAL_SERVER_ERROR);
+			return $this->fail('SERVER_ERROR', 'Export failed', [], Http::STATUS_INTERNAL_SERVER_ERROR);
 		}
 	}
 
@@ -630,7 +637,7 @@ class ApiController extends Controller
 			return new DataDownloadResponse($pdf, 'contractcheck-contracts.pdf', 'application/pdf');
 		} catch (\Throwable $e) {
 			$this->logger->error('ApiController::exportPdf failed: ' . $e->getMessage(), ['exception' => $e]);
-			return new JSONResponse(['success' => false, 'error' => 'SERVER_ERROR', 'message' => 'Export failed', 'fields' => new \stdClass()], Http::STATUS_INTERNAL_SERVER_ERROR);
+			return $this->fail('SERVER_ERROR', 'Export failed', [], Http::STATUS_INTERNAL_SERVER_ERROR);
 		}
 	}
 
@@ -640,7 +647,7 @@ class ApiController extends Controller
 		try {
 			$uid = $this->uid();
 			if (!$this->access->canEdit($uid)) {
-				throw new ForbiddenException('Manager role required');
+				throw new ForbiddenException('Manager role required'); // l10n-ok — collapsed to the canonical localized Access denied payload
 			}
 			$upload = $this->request->getUploadedFile('file');
 			$content = null;
@@ -659,7 +666,7 @@ class ApiController extends Controller
 				return $this->fail('IMPORT_INVALID', 'File too large (max 4 MB)', ['file' => 'too large']);
 			}
 
-			return $this->ok($this->import->import($content, $uid));
+			return $this->ok($this->localizeImportResult($this->import->import($content, $uid)));
 		} catch (\Throwable $e) {
 			return $this->fromThrowable($e);
 		}
@@ -682,6 +689,18 @@ class ApiController extends Controller
 		} catch (\Throwable $e) {
 			return $this->fromThrowable($e);
 		}
+	}
+
+	private function localizeImportResult(array $result): array
+	{
+		foreach (['errors', 'warnings'] as $kind) {
+			foreach (($result[$kind] ?? []) as $i => $row) {
+				if (isset($row['message']) && is_string($row['message'])) {
+					$result[$kind][$i]['message'] = $this->apiText($row['message']);
+				}
+			}
+		}
+		return $result;
 	}
 
 	private function urlGeneratorFeed(): string

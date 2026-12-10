@@ -48,7 +48,7 @@ class PartyService
 		$this->requireManager($actorUid);
 		$v = self::validate($data);
 		if ($v['contactUid'] !== null && !$this->userManager->userExists($v['contactUid'])) {
-			throw new NotFoundException('Contact user not found');
+			throw new NotFoundException('Contact user not found'); // l10n-ok — uniform-404 collapse
 		}
 
 		$now = $this->clock->now();
@@ -68,7 +68,7 @@ class PartyService
 		$p = $this->parties->find($id);
 		$v = self::validate($data);
 		if ($v['contactUid'] !== null && !$this->userManager->userExists($v['contactUid'])) {
-			throw new NotFoundException('Contact user not found');
+			throw new NotFoundException('Contact user not found'); // l10n-ok — uniform-404 collapse
 		}
 		$this->apply($p, $v);
 		$p->setUpdatedAt($this->clock->now());
@@ -99,7 +99,7 @@ class PartyService
 	private function requireManager(string $uid): void
 	{
 		if (!$this->access->canEdit($uid)) {
-			throw new ForbiddenException('Manager role required');
+			throw new ForbiddenException('Manager role required'); // l10n-ok — collapsed to the canonical localized Access denied payload
 		}
 	}
 

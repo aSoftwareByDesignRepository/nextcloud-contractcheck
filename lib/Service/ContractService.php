@@ -88,7 +88,7 @@ class ContractService
 	public function create(array $data, string $actorUid): Contract
 	{
 		if (!$this->access->canEdit($actorUid)) {
-			throw new \OCA\ContractCheck\Exception\ForbiddenException('Manager role required');
+			throw new \OCA\ContractCheck\Exception\ForbiddenException('Manager role required'); // l10n-ok — collapsed to the canonical localized Access denied payload
 		}
 		$v = ContractValidator::validate($data, $this->settings->getDefaultLeadDays());
 		$this->assertAssignableParty($v['partnerId'], null);
@@ -117,7 +117,7 @@ class ContractService
 			$this->db->rollBack();
 			if ($e instanceof DbException
 				&& $e->getReason() === DbException::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
-				throw new ConflictException('Write conflict — reload and retry.');
+				throw new ConflictException('This record changed in the meantime. Reload and try again.');
 			}
 			throw $e;
 		}
@@ -137,7 +137,7 @@ class ContractService
 		$contract = $this->contracts->find($id);
 		$this->access->requireVisible($contract, $actorUid);
 		if (!$this->access->canEditContract($contract, $actorUid)) {
-			throw new NotFoundException('Contract not found');
+			throw new NotFoundException('Contract not found'); // l10n-ok — uniform-404 collapse
 		}
 		if ($contract->getRevision() !== $expected) {
 			throw new ConflictException();
@@ -169,7 +169,7 @@ class ContractService
 			$this->db->rollBack();
 			if ($e instanceof DbException
 				&& $e->getReason() === DbException::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
-				throw new ConflictException('Write conflict — reload and retry.');
+				throw new ConflictException('This record changed in the meantime. Reload and try again.');
 			}
 			throw $e;
 		}
@@ -189,7 +189,7 @@ class ContractService
 		$contract = $this->contracts->find($id);
 		$this->access->requireVisible($contract, $actorUid);
 		if (!$this->access->canEditContract($contract, $actorUid)) {
-			throw new NotFoundException('Contract not found');
+			throw new NotFoundException('Contract not found'); // l10n-ok — uniform-404 collapse
 		}
 		if ($contract->getRevision() !== $expected) {
 			throw new ConflictException();
@@ -200,7 +200,7 @@ class ContractService
 			throw ValidationException::field('STATE_INVALID', 'action', 'Unknown transition');
 		}
 		if (!in_array($contract->getStatus(), $rule['from'], true)) {
-			throw new StateException('STATE_INVALID', 'Cannot ' . $action . ' a contract in status ' . $contract->getStatus());
+			throw new StateException('STATE_INVALID', "This transition is not allowed for the contract's current status.");
 		}
 
 		if ($action === 'terminate') {
@@ -232,7 +232,7 @@ class ContractService
 			$this->db->rollBack();
 			if ($e instanceof DbException
 				&& $e->getReason() === DbException::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
-				throw new ConflictException('Write conflict — reload and retry.');
+				throw new ConflictException('This record changed in the meantime. Reload and try again.');
 			}
 			throw $e;
 		}
@@ -275,7 +275,7 @@ class ContractService
 		if (is_string($revision) && preg_match('/^\d+$/', $revision) === 1) {
 			return (int)$revision;
 		}
-		throw new ConflictException('Missing revision — reload and retry.');
+		throw new ConflictException('This record changed in the meantime. Reload and try again.');
 	}
 
 	/** @param array<string, mixed> $v */

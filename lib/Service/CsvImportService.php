@@ -67,7 +67,13 @@ class CsvImportService
 				// truncation instead of silently shortening stored data.
 				foreach (['title' => 255, 'refNo' => 64, 'costCenter' => 64, 'notes' => 10000] as $f => $max) {
 					if (mb_strlen(trim($row[$f] ?? '')) > $max) {
-						$warnings[] = ['line' => $lineNo, 'field' => $f, 'message' => 'value truncated to ' . $max . ' characters'];
+						$message = match ($max) {
+							64 => 'value truncated to 64 characters',
+							255 => 'value truncated to 255 characters',
+							10000 => 'value truncated to 10000 characters',
+							default => 'value truncated',
+						};
+						$warnings[] = ['line' => $lineNo, 'field' => $f, 'message' => $message];
 					}
 				}
 			} catch (ValidationException $e) {
@@ -136,7 +142,7 @@ class CsvImportService
 			++$lineNo;
 			if ($lineNo - 1 > self::MAX_ROWS) {
 				fclose($fh);
-				throw new ValidationException('IMPORT_INVALID', 'Too many rows (max ' . self::MAX_ROWS . ')');
+				throw new ValidationException('IMPORT_INVALID', 'Too many rows (max 2000)');
 			}
 			$assoc = [];
 			$empty = true;

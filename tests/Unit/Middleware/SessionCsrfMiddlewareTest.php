@@ -23,6 +23,7 @@ namespace OCA\ContractCheck\Tests\Unit\Middleware {
 use OCA\ContractCheck\Exception\SessionCsrfException;
 use OCA\ContractCheck\Middleware\SessionCsrfMiddleware;
 use OCA\ContractCheck\Service\CsrfTokenValidator;
+use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IUser;
 use OCP\IUserSession;
@@ -62,6 +63,29 @@ final class SessionCsrfMiddlewareTest extends TestCase
 		return $validator;
 	}
 
+	private function l10n(): IL10N
+	{
+		$l10n = $this->createMock(IL10N::class);
+		$l10n->method('t')->willReturnCallback(static fn (string $text, array $parameters = []): string => $parameters === [] ? $text : vsprintf($text, $parameters));
+		return $l10n;
+	}
+
+	private function catalogL10n(string $locale): IL10N
+	{
+		$translations = json_decode(
+			(string)file_get_contents(__DIR__ . '/../../../l10n/' . $locale . '.json'),
+			true,
+			512,
+			JSON_THROW_ON_ERROR
+		)['translations'];
+		$l10n = $this->createMock(IL10N::class);
+		$l10n->method('t')->willReturnCallback(
+			static fn (string $text, array $parameters = []): string => (string)($translations[$text] ?? $text)
+		);
+
+		return $l10n;
+	}
+
 	private function controller(): object
 	{
 		return new \OCA\ContractCheck\Controller\SessionCsrfProbeController();
@@ -74,6 +98,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request(['headerToken' => '']),
 			$this->session(true),
 			$this->validator(true),
+			$this->l10n(),
 		);
 		$this->expectException(SessionCsrfException::class);
 		$mw->beforeController($this->controller(), 'createContract');
@@ -85,6 +110,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request(['headerToken' => 'bogus']),
 			$this->session(true),
 			$this->validator(false),
+			$this->l10n(),
 		);
 		$this->expectException(SessionCsrfException::class);
 		$mw->beforeController($this->controller(), 'createContract');
@@ -96,6 +122,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request(['headerToken' => 'good']),
 			$this->session(true),
 			$this->validator(true),
+			$this->l10n(),
 		);
 		$mw->beforeController($this->controller(), 'createContract');
 		$this->addToAssertionCount(1);
@@ -107,6 +134,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request(['paramToken' => 'good']),
 			$this->session(true),
 			$this->validator(true),
+			$this->l10n(),
 		);
 		$mw->beforeController($this->controller(), 'createContract');
 		$this->addToAssertionCount(1);
@@ -118,6 +146,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request(['method' => 'GET']),
 			$this->session(true),
 			$this->validator(false),
+			$this->l10n(),
 		);
 		$mw->beforeController($this->controller(), 'listContracts');
 		$this->addToAssertionCount(1);
@@ -129,6 +158,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request(['authorization' => 'Basic abc123']),
 			$this->session(true),
 			$this->validator(false),
+			$this->l10n(),
 		);
 		$mw->beforeController($this->controller(), 'createContract');
 		$this->addToAssertionCount(1);
@@ -140,6 +170,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request([]),
 			$this->session(false),
 			$this->validator(false),
+			$this->l10n(),
 		);
 		$mw->beforeController($this->controller(), 'createContract');
 		$this->addToAssertionCount(1);
@@ -151,9 +182,22 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request([]),
 			$this->session(true),
 			$this->validator(false),
+			$this->l10n(),
 		);
 		$mw->beforeController(new \stdClass(), 'anything');
 		$this->addToAssertionCount(1);
+	}
+
+	public function testExceptionMessageIsLocalizedAtWireBoundary(): void
+	{
+		$mw = new SessionCsrfMiddleware(
+			$this->request([]),
+			$this->session(true),
+			$this->validator(false),
+			$this->catalogL10n('da'),
+		);
+		$response = $mw->afterException($this->controller(), 'x', new SessionCsrfException());
+		$this->assertSame('Sessionskontrollen mislykkedes – genindlæs siden, og prøv igen.', $response->getData()['message']);
 	}
 
 	public function testExceptionSerializesTo412WithStableCode(): void
@@ -162,6 +206,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request([]),
 			$this->session(true),
 			$this->validator(false),
+			$this->l10n(),
 		);
 		$response = $mw->afterException($this->controller(), 'x', new SessionCsrfException());
 		$this->assertSame(412, $response->getStatus());

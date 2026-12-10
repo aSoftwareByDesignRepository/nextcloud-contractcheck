@@ -64,11 +64,11 @@ class SettingsService
 		$this->validate($settings);
 		$current = $this->load();
 		if ($current['version'] !== $expectedVersion) {
-			throw new ConflictException('Settings changed in the meantime. Reload and try again.');
+			throw new ConflictException('This record changed in the meantime. Reload and try again.');
 		}
 		$payload = json_encode($this->normalize($settings), JSON_UNESCAPED_UNICODE);
 		if (!$this->store->save($payload === false ? '{}' : $payload, $expectedVersion, $this->clock->now())) {
-			throw new ConflictException('Settings changed in the meantime. Reload and try again.');
+			throw new ConflictException('This record changed in the meantime. Reload and try again.');
 		}
 		$this->cache = null;
 	}
@@ -264,7 +264,7 @@ class SettingsService
 						break;
 					}
 					if (!$this->groupManager->groupExists($g)) {
-						$fields[$key] = 'unknown group: ' . $g;
+						$fields[$key] = 'unknown group';
 						break;
 					}
 				}
@@ -291,7 +291,7 @@ class SettingsService
 			if (!is_array($in['defaultLeadDays'])) {
 				$fields['defaultLeadDays'] = 'must be a list of day counts';
 			} elseif (count($in['defaultLeadDays']) > ContractValidator::MAX_LEAD_DAYS) {
-				$fields['defaultLeadDays'] = 'at most ' . ContractValidator::MAX_LEAD_DAYS . ' lead days';
+				$fields['defaultLeadDays'] = 'at most 10 lead days';
 			} else {
 				foreach ($in['defaultLeadDays'] as $d) {
 					if (!is_int($d) || $d < 0 || $d > 3650) {
