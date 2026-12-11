@@ -103,7 +103,9 @@ class Application extends App implements IBootstrap
 				$c->get(LoggerInterface::class),
 			);
 		});
-		$context->registerService(\OCA\ContractCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\ContractCheck\ConfigTransfer\TransferPendingStore($c->get(IRootFolder::class), $c->get(IConfig::class), 'contractcheck'));
+		$context->registerService(\OCA\ContractCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\ContractCheck\ConfigTransfer\TransferPendingStore($c->get(IRootFolder::class), $c->get(IConfig::class), 'contractcheck',
+			$c->get(\Psr\Log\LoggerInterface::class),
+		));
 		$context->registerService(\OCA\ContractCheck\ConfigTransfer\TransferReceiptStore::class, fn ($c) => new \OCA\ContractCheck\ConfigTransfer\TransferReceiptStore($c->get(IConfig::class), 'contractcheck'));
 		$context->registerService(\OCA\ContractCheck\ConfigTransfer\TransferService::class, function ($c): \OCA\ContractCheck\ConfigTransfer\TransferService {
 			return new \OCA\ContractCheck\ConfigTransfer\TransferService(
