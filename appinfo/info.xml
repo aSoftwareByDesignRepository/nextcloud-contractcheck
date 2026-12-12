@@ -20,7 +20,7 @@
 	<summary lang="tr">İzleyin sözleşmelerinizi ve fesih son tarihlerinizi tek kayıtta; hatırlatmalar, belgeler ve yıllık maliyet-toplamlarıyla birlikte tutun.</summary>
 	<summary lang="ru">Отслеживайте договоры и сроки расторжения в одном реестре с напоминаниями, документами и годовыми итогами затрат.</summary>
 	<summary lang="zh-hans">在一个台账中跟踪合同和解约期限，并获得提醒、关联文件和年度成本汇总</summary>
-	<summary lang="zh-hant">合約台帳：解約期限、提醒、文件與匯出</summary>
+	<summary lang="zh-hant">在一個登記冊中追蹤合約與解約期限，含提醒、文件與年度費用彙總</summary>
 	<description><![CDATA[
 # Track every contract and cancel-by date in one register
 
@@ -75,25 +75,25 @@ Eine deterministische Fristen-Engine rechnet den nächsten Kündigungstermin fü
 - MySQL oder PostgreSQL
 	]]></description>
 	<description lang="zh-hant"><![CDATA[
-# ContractCheck: 不再錯過任何解約窗口
+# 在一個登記冊中追蹤每份合約與取消截止日期
 
-所有合約集中在一個台帳：通知期限與錨點（月末、季末、年末、合約到期、隨時）、自動續約、修訂歷史、關聯的 Nextcloud 檔案、按年彙總成本條目、CSV/PDF 匯出，以及直接進入您行事曆的 ICS 訂閱。
+在一個登記冊中保存每份合約，含通知期間與錨點（月末、季末、年末、合約結束、隨時）、自動續約、修訂歷史、已連結的 Nextcloud 檔案、具年度彙總的費用條目、CSV/PDF 匯出，以及直接進入您行事曆的 ICS 訂閱源。
 
-確定性的期限引擎為每份合約算出下一次解約截止日：自動續約從此不再突然。
+以確定性期限引擎為每份合約計算下一次取消截止日期，讓自動續約不再讓您措手不及。
 
 ## 亮點
 
-- **期限引擎**：下一次解約日按期限與錨點計算，不靠記憶
-- **自動續約可追蹤**：知道什麼在滾動續期、上次何時變化
-- **成本可彙總**：每份合約的成本條目帶年度合計
-- **檔案附掛**：在 Nextcloud Files 中關聯合約檔案
-- **您的行事曆也是**：所有截止日的 ICS 訂閱；CSV/PDF 匯出
+- **由合約計算期限**：依通知期間與錨點計算下一次取消截止日期，不靠記憶
+- **追蹤自動續約**：知道哪些會續約，以及上次何時變更
+- **彙總合約費用**：依每份合約按年彙總費用條目
+- **附加文件**：在 Nextcloud Files 中連結合約檔案
+- **將期限同步到您的行事曆**：提供每個期限的 ICS 訂閱源；匯出為 CSV/PDF
 
 ## 明確邊界
 
 - 不是電子簽名、起草或條款管理。
 - 不是採購或開票。
-- 不是公共招標法工作流。
+- 不是公共招標法工作流程。
 
 ## 環境需求
 
