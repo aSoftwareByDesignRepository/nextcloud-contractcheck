@@ -12,7 +12,7 @@
 	<summary lang="es">Controle contratos y plazos de cancelación en un único registro con recordatorios, documentos y totales anuales de costes.</summary>
 	<summary lang="da">Kontraktregister: opsigelsesfrister, påmindelser, dokumenter og eksport</summary>
 	<summary lang="nl">Houd contracten en opzegtermijnen bij in één register, met herinneringen, documenten en jaarlijkse kostensamenvattingen</summary>
-	<summary lang="it">Registro contratti: scadenze di disdetta, promemoria, documenti ed export</summary>
+	<summary lang="it">Tracci contratti e scadenze di disdetta in un unico registro con promemoria, documenti e totali annuali dei costi.</summary>
 	<summary lang="pl">Rejestr umów: terminy wypowiedzenia, przypomnienia, dokumenty i eksport</summary>
 	<summary lang="sv">Avtalsregister: uppsägningsfrister, påminnelser, dokument och export</summary>
 	<summary lang="nb">Kontraktsregister: oppsigelsesfrister, påminnelser, dokumenter og eksport</summary>
@@ -291,25 +291,25 @@ Deterministyczny silnik terminów liczy najbliższą datę wypowiedzenia dla ka�
 - MySQL lub PostgreSQL
 	]]></description>
 	<description lang="it"><![CDATA[
-# ContractCheck: mai più una finestra di disdetta persa
+# Tracci ogni contratto e ogni data di disdetta in un unico registro
 
-Tutti i contratti in un registro: preavvisi e ancore (fine mese, fine trimestre, fine anno, scadenza contratto, in qualsiasi momento), rinnovi automatici, cronologia delle revisioni, file Nextcloud collegati, voci di costo con totali annuali, export CSV/PDF e un feed ICS direttamente nel vostro calendario.
+Conservi ogni contratto in un unico registro con periodi di preavviso e ancore (fine mese, fine trimestre, fine anno, fine contratto, in qualsiasi momento), rinnovi automatici, cronologia delle revisioni, file Nextcloud collegati, voci di costo con totali annuali, export CSV/PDF e un feed ICS direttamente nel Suo calendario.
 
-Un motore deterministico di scadenze calcola la prossima data di disdetta per ogni contratto: i rinnovi taciti non vi sorprendono più.
+Calcoli la prossima data di disdetta per ogni contratto con un motore di scadenze deterministico, così i rinnovi automatici smettono di sorprenderLa.
 
-## Punti forti
+## In evidenza
 
-- **Motore di scadenze**: prossima data di disdetta calcolata da preavviso e ancora, non a memoria
-- **Rinnovi automatici sotto controllo**: sapete cosa si rinnova e quando è cambiato l'ultima volta
-- **Costi che si sommano**: voci di costo con totali annuali per contratto
-- **Documenti allegati**: collegate il file contrattuale in Nextcloud Files
-- **Anche il vostro calendario**: feed ICS di ogni scadenza; export CSV/PDF
+- **Calcoli le scadenze a partire dal contratto**: calcoli la prossima data di disdetta dal periodo di preavviso e dall’ancora, non a memoria
+- **Tracci i rinnovi automatici**: sappia che cosa si rinnova e quando è cambiato l’ultima volta
+- **Sommi i costi dei contratti**: totalizzi le voci di costo annualmente per contratto
+- **Alleghi i documenti**: colleghi il file del contratto in Nextcloud Files
+- **Sincronizzi le scadenze con il Suo calendario**: fornisca un feed ICS di ogni scadenza; esporti in CSV/PDF
 
 ## Limiti chiari
 
-- Non è firma elettronica, redazione o gestione clausole.
-- Non è procurement né fatturazione.
-- Non sono workflow di appalti pubblici.
+- Non è firma elettronica, redazione né gestione delle clausole.
+- Non è approvvigionamento né fatturazione.
+- Non sono flussi di appalti pubblici.
 
 ## Requisiti
 
