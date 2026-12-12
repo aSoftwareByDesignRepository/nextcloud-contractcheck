@@ -11,7 +11,7 @@
 	<summary lang="fr">Suivez les contrats et les échéances de résiliation dans un seul registre avec des rappels, des documents et des totaux annuels de coûts</summary>
 	<summary lang="es">Controle contratos y plazos de cancelación en un único registro con recordatorios, documentos y totales anuales de costes.</summary>
 	<summary lang="da">Kontraktregister: opsigelsesfrister, påmindelser, dokumenter og eksport</summary>
-	<summary lang="nl">Contractenregister: opzegtermijnen, herinneringen, documenten en export</summary>
+	<summary lang="nl">Houd contracten en opzegtermijnen bij in één register, met herinneringen, documenten en jaarlijkse kostensamenvattingen</summary>
 	<summary lang="it">Registro contratti: scadenze di disdetta, promemoria, documenti ed export</summary>
 	<summary lang="pl">Rejestr umów: terminy wypowiedzenia, przypomnienia, dokumenty i eksport</summary>
 	<summary lang="sv">Avtalsregister: uppsägningsfrister, påminnelser, dokument och export</summary>
@@ -318,25 +318,25 @@ Un motore deterministico di scadenze calcola la prossima data di disdetta per og
 - MySQL o PostgreSQL
 	]]></description>
 	<description lang="nl"><![CDATA[
-# ContractCheck: mis nooit meer een opzegtermijn
+# Houd elk contract en elke opzegdatum bij in één register
 
-Alle contracten in één register: opzegtermijnen en ankers (maandeinde, kwartaaleinde, jaareinde, contracteinde, altijd), automatische verlengingen, revisiehistorie, gekoppelde Nextcloud-bestanden, kostenposten met jaartotalen, CSV/PDF-export en een ICS-feed rechtstreeks in uw agenda.
+Bewaar elk contract in één register met opzegtermijnen en ankers (maandeinde, kwartaaleinde, jaareinde, contracteinde, altijd), automatische verlengingen, revisiegeschiedenis, gekoppelde Nextcloud-bestanden, kostenposten met jaarlijkse totalen, CSV/PDF-export en een ICS-feed rechtstreeks in uw agenda.
 
-Een deterministische deadline-motor berekent de volgende opzegdatum voor elk contract, zodat stille verlengingen u niet meer verrassen.
+Bereken de volgende opzegdatum voor elk contract met een deterministische termijnengine, zodat automatische verlengingen u niet meer verrassen.
 
-## Highlights
+## Hoogtepunten
 
-- **Deadline-motor**: volgende opzegdatum berekend uit termijn en anker, niet uit het hoofd
-- **Auto-verlenging bijgehouden**: weet wat doorrolt en wanneer het laatst wijzigde
-- **Kosten die optellen**: kostenposten met jaartotalen per contract
-- **Documenten bijgevoegd**: koppel het contractbestand in Nextcloud Files
-- **Ook uw agenda**: ICS-feed van elke deadline; CSV/PDF-export
+- **Bereken termijnen uit het contract**: bereken de volgende opzegdatum uit opzegtermijn en anker, niet uit uw geheugen
+- **Houd automatische verlengingen bij**: weet wat doorrolt en wanneer het voor het laatst is gewijzigd
+- **Tel contractkosten op**: tel kostenposten per contract jaarlijks op
+- **Koppel documenten**: koppel het contractbestand in Nextcloud Files
+- **Synchroniseer termijnen met uw agenda**: bied een ICS-feed van elke termijn aan; exporteer als CSV/PDF
 
 ## Duidelijke grenzen
 
-- Geen e-handtekening, opstellen of clausulebeheer.
-- Geen inkoop of facturatie.
-- Geen workflows voor aanbestedingsrecht.
+- Deze app biedt geen e-handtekening, geen contractopstelling en geen clausulebeheer.
+- Deze app biedt geen inkoop of facturatie.
+- Deze app ondersteunt geen workflows voor aanbestedingsrecht.
 
 ## Vereisten
 
