@@ -14,7 +14,7 @@
 	<summary lang="nl">Houd contracten en opzegtermijnen bij in één register, met herinneringen, documenten en jaarlijkse kostensamenvattingen</summary>
 	<summary lang="it">Tracci contratti e scadenze di disdetta in un unico registro con promemoria, documenti e totali annuali dei costi.</summary>
 	<summary lang="pl">Proszę śledzić umowy i terminy wypowiedzenia w jednym rejestrze z przypomnieniami, dokumentami oraz rocznymi sumami kosztów.</summary>
-	<summary lang="sv">Avtalsregister: uppsägningsfrister, påminnelser, dokument och export</summary>
+	<summary lang="sv">Följ avtal och uppsägningsfrister i ett register med påminnelser, dokument och årliga kostnadssammanställningar.</summary>
 	<summary lang="nb">Kontraktsregister: oppsigelsesfrister, påminnelser, dokumenter og eksport</summary>
 	<summary lang="pt">Acompanhem contratos e prazos de rescisão num único registo com lembretes, documentos e totais anuais de custos.</summary>
 	<summary lang="tr">Sözleşme kaydı: fesih süreleri, hatırlatmalar, belgeler ve dışa aktarım</summary>
@@ -237,25 +237,25 @@ En deterministisk fristmotor beregner neste oppsigelsesdato for hver kontrakt, s
 - MySQL eller PostgreSQL
 	]]></description>
 	<description lang="sv"><![CDATA[
-# ContractCheck: missa aldrig en uppsägningsfrist igen
+# Följ varje avtal och varje uppsägningsdatum i ett register
 
-Alla avtal i ett register: uppsägningstider och ankare (månadsslut, kvartalsslut, årsskifte, avtalslut, när som helst), automatiska förlängningar, revisionshistorik, länkade Nextcloud-filer, kostnadsposter med årliga summor, CSV/PDF-export och ett ICS-flöde rakt in i er kalender.
+Bevara varje avtal i ett register med uppsägningstider och ankare (månadsslut, kvartalsslut, årsskifte, avtalslut, när som helst), automatiska förlängningar, revisionshistorik, länkade Nextcloud-filer, kostnadsposter med årliga sammanställningar, CSV/PDF-export och ett ICS-flöde rakt in i er kalender.
 
-En deterministisk deadlinemotor räknar ut nästa uppsägningsdatum för varje avtal, så tysta förlängningar slutar överraska.
+Beräkna nästa uppsägningsdatum för varje avtal med en deterministisk deadline-motor, så att automatiska förlängningar slutar överraska er.
 
 ## Höjdpunkter
 
-- **Deadlinemotor**: nästa uppsägningsdatum beräknas från uppsägningstid och ankar, inte ur minnet
-- **Auto-förlängning under koll**: se vad som rullar vidare och när det senast ändrades
-- **Kostnader som rullas ihop**: kostnadsposter med årliga summor per avtal
-- **Dokument bifogade**: länka avtalsfilen i Nextcloud Filer
-- **Er kalender också**: ICS-flöde av alla deadlines; CSV/PDF-export
+- **Beräkna frister utifrån avtalet**: beräkna nästa uppsägningsdatum från uppsägningstid och ankare, inte ur minnet
+- **Följ automatiska förlängningar**: vet vad som rullar vidare och när det senast ändrades
+- **Sammanställ avtalens kostnader**: summera kostnadsposter årligen per avtal
+- **Bifoga dokument**: länka avtalsfilen i Nextcloud Files
+- **Synkronisera frister till er kalender**: tillhandahåll ett ICS-flöde med varje deadline; exportera som CSV/PDF
 
 ## Tydliga gränser
 
 - Inte e-signatur, utkast eller klausulhantering.
 - Inte inköp eller fakturering.
-- Inte arbetsflöden för offentlig upphandling.
+- Inte arbetsflöden för offentlig upphandlingsrätt.
 
 ## Krav
 
