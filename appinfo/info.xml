@@ -8,6 +8,19 @@
 	<name>ContractCheck</name>
 	<summary>Contract register with cancellation deadlines, reminders, documents and yearly cost rollups</summary>
 	<summary lang="de">Vertragsregister mit Kündigungsfristen, Erinnerungen, Dokumenten und Jahreskosten</summary>
+	<summary lang="fr">Registre des contrats : échéances de résiliation, rappels, documents et export</summary>
+	<summary lang="es">Registro de contratos: plazos de cancelación, recordatorios, documentos y exportación</summary>
+	<summary lang="da">Kontraktregister: opsigelsesfrister, påmindelser, dokumenter og eksport</summary>
+	<summary lang="nl">Contractenregister: opzegtermijnen, herinneringen, documenten en export</summary>
+	<summary lang="it">Registro contratti: scadenze di disdetta, promemoria, documenti ed export</summary>
+	<summary lang="pl">Rejestr umów: terminy wypowiedzenia, przypomnienia, dokumenty i eksport</summary>
+	<summary lang="sv">Avtalsregister: uppsägningsfrister, påminnelser, dokument och export</summary>
+	<summary lang="nb">Kontraktsregister: oppsigelsesfrister, påminnelser, dokumenter og eksport</summary>
+	<summary lang="pt">Registo de contratos: prazos de rescisão, lembretes, documentos e exportação</summary>
+	<summary lang="tr">Sözleşme kaydı: fesih süreleri, hatırlatmalar, belgeler ve dışa aktarım</summary>
+	<summary lang="ru">Реестр договоров: сроки расторжения, напоминания, документы и экспорт</summary>
+	<summary lang="zh-hans">合同台账：解约期限、提醒、文件与导出</summary>
+	<summary lang="zh-hant">合約台帳：解約期限、提醒、文件與匯出</summary>
 	<description><![CDATA[
 # ContractCheck: never miss a cancellation window again
 
@@ -61,6 +74,357 @@ Eine deterministische Fristen-Engine rechnet den nächsten Kündigungstermin fü
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL oder PostgreSQL
+	]]></description>
+	<description lang="zh-hant"><![CDATA[
+# ContractCheck: 不再錯過任何解約窗口
+
+所有合約集中在一個台帳：通知期限與錨點（月末、季末、年末、合約到期、隨時）、自動續約、修訂歷史、關聯的 Nextcloud 檔案、按年彙總成本條目、CSV/PDF 匯出，以及直接進入您行事曆的 ICS 訂閱。
+
+確定性的期限引擎為每份合約算出下一次解約截止日：自動續約從此不再突然。
+
+## 亮點
+
+- **期限引擎**：下一次解約日按期限與錨點計算，不靠記憶
+- **自動續約可追蹤**：知道什麼在滾動續期、上次何時變化
+- **成本可彙總**：每份合約的成本條目帶年度合計
+- **檔案附掛**：在 Nextcloud Files 中關聯合約檔案
+- **您的行事曆也是**：所有截止日的 ICS 訂閱；CSV/PDF 匯出
+
+## 明確邊界
+
+- 不是電子簽名、起草或條款管理。
+- 不是採購或開票。
+- 不是公共招標法工作流。
+
+## 環境需求
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="zh-hans"><![CDATA[
+# ContractCheck: 不再错过任何解约窗口
+
+所有合同集中在一个台账：通知期限与锚点（月末、季末、年末、合同到期、随时）、自动续约、修订历史、关联的 Nextcloud 文件、按年汇总成本条目、CSV/PDF 导出，以及直接进入您日历的 ICS 订阅。
+
+确定性的期限引擎为每份合同算出下一次解约截止日：自动续约从此不再突然。
+
+## 亮点
+
+- **期限引擎**：下一次解约日按期限与锚点计算，不靠记忆
+- **自动续约可追踪**：知道什么在滚动续期、上次何时变化
+- **成本可汇总**：每份合同的成本条目带年度合计
+- **文件附挂**：在 Nextcloud Files 中关联合同文件
+- **您的日历也是**：所有截止日的 ICS 订阅；CSV/PDF 导出
+
+## 明确边界
+
+- 不是电子签名、起草或条款管理。
+- 不是采购或开票。
+- 不是公共招标法工作流。
+
+## 环境要求
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="ru"><![CDATA[
+# ContractCheck: больше ни одного пропущенного окна расторжения
+
+Все договоры в одном реестре: сроки уведомления и якоря (конец месяца, конец квартала, конец года, конец договора, в любой момент), автопролонгации, история изменений, связанные файлы Nextcloud, статьи затрат с годовыми итогами, экспорт CSV/PDF и ICS-лента прямо в ваш календарь.
+
+Детерминированный движок сроков считает следующую дату расторжения для каждого договора: автопродления перестают удивлять.
+
+## Сильные стороны
+
+- **Движок сроков**: следующая дата расторжения считается от срока и якоря, а не из памяти
+- **Автопролонгации под контролем**: видно, что продлевается и когда менялось в последний раз
+- **Затраты, которые суммируются**: статьи затрат с годовыми итогами на договор
+- **Документы прикреплены**: привяжите файл договора в Nextcloud Files
+- **Ваш календарь тоже**: ICS-лента всех сроков; экспорт CSV/PDF
+
+## Чёткие границы
+
+- Не электронная подпись, не составление и не управление условиями.
+- Не закупки и не выставление счетов.
+- Не процессы публичных тендеров.
+
+## Требования
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL или PostgreSQL
+	]]></description>
+	<description lang="tr"><![CDATA[
+# ContractCheck: bir daha asla fesih penceresi kaçırmayın
+
+Tüm sözleşmeler tek kayıtta: ihbar süreleri ve çapalar (ay sonu, çeyrek sonu, yıl sonu, sözleşme sonu, her zaman), otomatik yenilemeler, revizyon geçmişi, bağlı Nextcloud dosyaları, yıllık toplamlı maliyet kayıtları, CSV/PDF dışa aktarımı ve doğrudan takviminize giden bir ICS akışı.
+
+Deterministik bir son tarih motoru her sözleşme için bir sonraki fesih tarihini hesaplar: sessiz yenilemeler artık sizi şaşırtmaz.
+
+## Öne çıkanlar
+
+- **Son tarih motoru**: bir sonraki fesih tarihi süre ve çapadan hesaplanır, hafızadan değil
+- **Otomatik yenileme takibi**: neyin devam ettiğini ve en son ne zaman değiştiğini bilin
+- **Toplanan maliyetler**: sözleşme başına yıllık toplamlı maliyet kayıtları
+- **Ekli belgeler**: sözleşme dosyasını Nextcloud Files'da bağlayın
+- **Takviminiz de**: her son tarih için ICS akışı; CSV/PDF dışa aktarımı
+
+## Net sınırlar
+
+- E-imza, taslak hazırlama veya madde yönetimi değildir.
+- Tedarik veya faturalama değildir.
+- Kamu ihalesi hukuku iş akışları değildir.
+
+## Gereksinimler
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL veya PostgreSQL
+	]]></description>
+	<description lang="pt"><![CDATA[
+# ContractCheck: nunca mais percam uma janela de rescisão
+
+Todos os contratos num registo: prazos de denúncia e âncoras (fim de mês, fim de trimestre, fim de ano, fim de contrato, a qualquer momento), renovações automáticas, histórico de revisões, ficheiros Nextcloud ligados, rubricas de custo com totais anuais, exportação CSV/PDF e um feed ICS direto para o vosso calendário.
+
+Um motor determinista de prazos calcula a próxima data de rescisão de cada contrato: as renovações tácitas deixam de vos surpreender.
+
+## Destaques
+
+- **Motor de prazos**: próxima data de rescisão calculada do prazo e da âncora, não de memória
+- **Renovações automáticas controladas**: saibam o que rola para diante e quando mudou da última vez
+- **Custos que acumulam**: rubricas de custo com totais anuais por contrato
+- **Documentos anexos**: liguem o ficheiro contratual no Nextcloud Files
+- **O vosso calendário também**: feed ICS de cada prazo; exportação CSV/PDF
+
+## Limites claros
+
+- Não é assinatura eletrónica, redação nem gestão de cláusulas.
+- Não é procurement nem faturação.
+- Não são fluxos de contratação pública.
+
+## Requisitos
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL ou PostgreSQL
+	]]></description>
+	<description lang="nb"><![CDATA[
+# ContractCheck: glipp aldri en oppsigelsesfrist igjen
+
+Alle kontrakter i ett register: oppsigelsesfrister og ankere (månedsslutt, kvartalsslutt, årsskifte, kontraktslutt, når som helst), automatiske fornyelser, revisjonshistorikk, lenkede Nextcloud-filer, kostnadsposter med årlige summer, CSV/PDF-eksport og en ICS-feed rett inn i kalenderen deres.
+
+En deterministisk fristmotor beregner neste oppsigelsesdato for hver kontrakt, så stille fornyelser slutter å overraske.
+
+## Høydepunkter
+
+- **Fristmotor**: neste oppsigelsesdato regnes ut fra frist og anker, ikke fra hukommelsen
+- **Auto-fornyelse under kontroll**: se hva som ruller videre og når det sist endret seg
+- **Kostnader som summeres**: kostnadsposter med årlige totaler per kontrakt
+- **Dokumenter vedlagt**: lenk kontraktsfilen i Nextcloud Filer
+- **Kalenderen deres også**: ICS-feed av alle frister; CSV/PDF-eksport
+
+## Klare grenser
+
+- Ikke e-signatur, utforming eller klausulstyring.
+- Ikke innkjøp eller fakturering.
+- Ikke arbeidsflyt for offentlige anskaffelser.
+
+## Krav
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL eller PostgreSQL
+	]]></description>
+	<description lang="sv"><![CDATA[
+# ContractCheck: missa aldrig en uppsägningsfrist igen
+
+Alla avtal i ett register: uppsägningstider och ankare (månadsslut, kvartalsslut, årsskifte, avtalslut, när som helst), automatiska förlängningar, revisionshistorik, länkade Nextcloud-filer, kostnadsposter med årliga summor, CSV/PDF-export och ett ICS-flöde rakt in i er kalender.
+
+En deterministisk deadlinemotor räknar ut nästa uppsägningsdatum för varje avtal, så tysta förlängningar slutar överraska.
+
+## Höjdpunkter
+
+- **Deadlinemotor**: nästa uppsägningsdatum beräknas från uppsägningstid och ankar, inte ur minnet
+- **Auto-förlängning under koll**: se vad som rullar vidare och när det senast ändrades
+- **Kostnader som rullas ihop**: kostnadsposter med årliga summor per avtal
+- **Dokument bifogade**: länka avtalsfilen i Nextcloud Filer
+- **Er kalender också**: ICS-flöde av alla deadlines; CSV/PDF-export
+
+## Tydliga gränser
+
+- Inte e-signatur, utkast eller klausulhantering.
+- Inte inköp eller fakturering.
+- Inte arbetsflöden för offentlig upphandling.
+
+## Krav
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL eller PostgreSQL
+	]]></description>
+	<description lang="pl"><![CDATA[
+# ContractCheck: nigdy więcej przegapionego terminu wypowiedzenia
+
+Wszystkie umowy w jednym rejestrze: okresy wypowiedzenia i kotwice (koniec miesiąca, koniec kwartału, koniec roku, koniec umowy, w każdej chwili), automatyczne odnowienia, historia zmian, powiązane pliki Nextcloud, pozycje kosztowe z rocznymi podsumowaniami, eksport CSV/PDF i kanał ICS prosto do Waszego kalendarza.
+
+Deterministyczny silnik terminów liczy najbliższą datę wypowiedzenia dla każdej umowy: ciche przedłużenia przestają Was zaskakiwać.
+
+## Mocne strony
+
+- **Silnik terminów**: najbliższa data wypowiedzenia liczona z okresu i kotwicy, nie z pamięci
+- **Auto-odnowienia pod kontrolą**: wiecie, co się przedłuża i kiedy ostatnio się zmieniło
+- **Koszty, które się sumują**: pozycje kosztowe z rocznymi sumami na umowę
+- **Dokumenty dołączone**: podepnijcie plik umowy w Nextcloud Files
+- **Wasz kalendarz też**: kanał ICS wszystkich terminów; eksport CSV/PDF
+
+## Jasne granice
+
+- Nie jest to e-podpis, redakcja ani zarządzanie klauzulami.
+- Nie jest to procurement ani fakturowanie.
+- Nie są to workflow prawa zamówień publicznych.
+
+## Wymagania
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL lub PostgreSQL
+	]]></description>
+	<description lang="it"><![CDATA[
+# ContractCheck: mai più una finestra di disdetta persa
+
+Tutti i contratti in un registro: preavvisi e ancore (fine mese, fine trimestre, fine anno, scadenza contratto, in qualsiasi momento), rinnovi automatici, cronologia delle revisioni, file Nextcloud collegati, voci di costo con totali annuali, export CSV/PDF e un feed ICS direttamente nel vostro calendario.
+
+Un motore deterministico di scadenze calcola la prossima data di disdetta per ogni contratto: i rinnovi taciti non vi sorprendono più.
+
+## Punti forti
+
+- **Motore di scadenze**: prossima data di disdetta calcolata da preavviso e ancora, non a memoria
+- **Rinnovi automatici sotto controllo**: sapete cosa si rinnova e quando è cambiato l'ultima volta
+- **Costi che si sommano**: voci di costo con totali annuali per contratto
+- **Documenti allegati**: collegate il file contrattuale in Nextcloud Files
+- **Anche il vostro calendario**: feed ICS di ogni scadenza; export CSV/PDF
+
+## Limiti chiari
+
+- Non è firma elettronica, redazione o gestione clausole.
+- Non è procurement né fatturazione.
+- Non sono workflow di appalti pubblici.
+
+## Requisiti
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL o PostgreSQL
+	]]></description>
+	<description lang="nl"><![CDATA[
+# ContractCheck: mis nooit meer een opzegtermijn
+
+Alle contracten in één register: opzegtermijnen en ankers (maandeinde, kwartaaleinde, jaareinde, contracteinde, altijd), automatische verlengingen, revisiehistorie, gekoppelde Nextcloud-bestanden, kostenposten met jaartotalen, CSV/PDF-export en een ICS-feed rechtstreeks in uw agenda.
+
+Een deterministische deadline-motor berekent de volgende opzegdatum voor elk contract, zodat stille verlengingen u niet meer verrassen.
+
+## Highlights
+
+- **Deadline-motor**: volgende opzegdatum berekend uit termijn en anker, niet uit het hoofd
+- **Auto-verlenging bijgehouden**: weet wat doorrolt en wanneer het laatst wijzigde
+- **Kosten die optellen**: kostenposten met jaartotalen per contract
+- **Documenten bijgevoegd**: koppel het contractbestand in Nextcloud Files
+- **Ook uw agenda**: ICS-feed van elke deadline; CSV/PDF-export
+
+## Duidelijke grenzen
+
+- Geen e-handtekening, opstellen of clausulebeheer.
+- Geen inkoop of facturatie.
+- Geen workflows voor aanbestedingsrecht.
+
+## Vereisten
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL of PostgreSQL
+	]]></description>
+	<description lang="da"><![CDATA[
+# ContractCheck: glem aldrig en opsigelsesfrist igen
+
+Alle kontrakter i ét register: opsigelsesvarsler og ankre (månedsslut, kvartalsslut, årsskifte, kontraktudløb, når som helst), automatiske fornyelser, revisionshistorik, linkede Nextcloud-filer, omkostningsposter med årlige totaler, CSV/PDF-eksport og et ICS-feed direkte ind i jeres kalender.
+
+En deterministisk fristmaskine beregner den næste opsigelsesdato for hver kontrakt, så automatiske fornyelser ikke længere overrasker.
+
+## Highlights
+
+- **Fristmaskine**: næste opsigelsesdato beregnes af varsel og anker, ikke af hukommelse
+- **Auto-fornyelse under kontrol**: se hvad der ruller videre og hvornår det sidst ændrede sig
+- **Omkostninger der lægges sammen**: omkostningsposter med årlige totaler pr. kontrakt
+- **Dokumenter vedhæftet**: link kontraktfilen i Nextcloud Filer
+- **Også jeres kalender**: ICS-feed af alle frister; CSV/PDF-eksport
+
+## Klare grænser
+
+- Ikke e-underskrift, udarbejdelse eller klausulstyring.
+- Ikke indkøb eller fakturering.
+- Ikke workflows for offentlige udbud.
+
+## Krav
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL eller PostgreSQL
+	]]></description>
+	<description lang="es"><![CDATA[
+# ContractCheck: no vuelva a perder una ventana de cancelación
+
+Todos los contratos en un registro: plazos de preaviso y anclas (fin de mes, fin de trimestre, fin de año, fin de contrato, en cualquier momento), renovaciones automáticas, historial de revisiones, archivos Nextcloud vinculados, costes con totales anuales, exportación CSV/PDF y un feed ICS directo a su calendario.
+
+Un motor determinista de fechas límite calcula la próxima fecha de cancelación de cada contrato: las renovaciones automáticas dejan de sorprender.
+
+## Puntos fuertes
+
+- **Motor de fechas límite**: próxima fecha de cancelación calculada desde el preaviso y el ancla, no de memoria
+- **Seguimiento de renovaciones**: sepa qué se renueva y cuándo cambió por última vez
+- **Costes que se acumulan**: entradas de coste con totales anuales por contrato
+- **Documentos adjuntos**: vincule el archivo contractual en Nextcloud Files
+- **Su calendario también**: feed ICS de cada fecha límite; exportación CSV/PDF
+
+## Límites claros
+
+- No es firma electrónica, redacción ni gestión de cláusulas.
+- No es compras ni facturación.
+- No son flujos de contratación pública.
+
+## Requisitos
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL o PostgreSQL
+	]]></description>
+	<description lang="fr"><![CDATA[
+# ContractCheck : ne manquez plus jamais une fenêtre de résiliation
+
+Tous les contrats dans un registre : préavis et ancres (fin de mois, fin de trimestre, fin d'année, fin de contrat, à tout moment), renouvellements automatiques, historique des révisions, fichiers Nextcloud liés, coûts avec totaux annuels, export CSV/PDF et un flux ICS directement dans votre calendrier.
+
+Un moteur d'échéances déterministe calcule la prochaine date limite de résiliation pour chaque contrat : les reconductions ne vous surprennent plus.
+
+## Points forts
+
+- **Moteur d'échéances** : prochaine date limite calculée depuis le préavis et l'ancre, pas de mémoire
+- **Suivi des reconductions** : sachez ce qui se renouvelle et quand ça a changé
+- **Coûts consolidés** : entrées de coûts avec totaux annuels par contrat
+- **Documents attachés** : liez le fichier contractuel dans Nextcloud Files
+- **Votre calendrier aussi** : flux ICS de chaque échéance ; export CSV/PDF
+
+## Limites claires
+
+- Pas de signature électronique, de rédaction ni de gestion de clauses.
+- Pas d'achats ni de facturation.
+- Pas de workflows de marchés publics.
+
+## Prérequis
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL ou PostgreSQL
 	]]></description>
 
 	<version>1.0.4</version>
