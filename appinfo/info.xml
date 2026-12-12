@@ -19,7 +19,7 @@
 	<summary lang="pt">Acompanhem contratos e prazos de rescisão num único registo com lembretes, documentos e totais anuais de custos.</summary>
 	<summary lang="tr">İzleyin sözleşmelerinizi ve fesih son tarihlerinizi tek kayıtta; hatırlatmalar, belgeler ve yıllık maliyet-toplamlarıyla birlikte tutun.</summary>
 	<summary lang="ru">Отслеживайте договоры и сроки расторжения в одном реестре с напоминаниями, документами и годовыми итогами затрат.</summary>
-	<summary lang="zh-hans">合同台账：解约期限、提醒、文件与导出</summary>
+	<summary lang="zh-hans">在一个台账中跟踪合同和解约期限，并获得提醒、关联文件和年度成本汇总</summary>
 	<summary lang="zh-hant">合約台帳：解約期限、提醒、文件與匯出</summary>
 	<description><![CDATA[
 # Track every contract and cancel-by date in one register
@@ -102,25 +102,25 @@ Eine deterministische Fristen-Engine rechnet den nächsten Kündigungstermin fü
 - MySQL 或 PostgreSQL
 	]]></description>
 	<description lang="zh-hans"><![CDATA[
-# ContractCheck: 不再错过任何解约窗口
+# 在一个台账中跟踪每份合同和每个解约截止日期
 
-所有合同集中在一个台账：通知期限与锚点（月末、季末、年末、合同到期、随时）、自动续约、修订历史、关联的 Nextcloud 文件、按年汇总成本条目、CSV/PDF 导出，以及直接进入您日历的 ICS 订阅。
+将每份合同保存在一个台账中，并记录通知期和锚点（月末、季末、年末、合同结束或随时）、自动续约、修订历史和关联的 Nextcloud 文件；录入成本条目并汇总年度成本，导出 CSV/PDF，并通过 ICS 订阅源将期限同步到您的日历。
 
-确定性的期限引擎为每份合同算出下一次解约截止日：自动续约从此不再突然。
+使用确定性的期限引擎为每份合同计算下一个解约截止日期，让自动续约不再令您措手不及。
 
 ## 亮点
 
-- **期限引擎**：下一次解约日按期限与锚点计算，不靠记忆
-- **自动续约可追踪**：知道什么在滚动续期、上次何时变化
-- **成本可汇总**：每份合同的成本条目带年度合计
-- **文件附挂**：在 Nextcloud Files 中关联合同文件
-- **您的日历也是**：所有截止日的 ICS 订阅；CSV/PDF 导出
+- **根据合同计算期限**：根据通知期和锚点计算下一个解约截止日期，不凭记忆
+- **跟踪自动续约**：了解哪些合同会自动续约，以及它们上次何时发生变动
+- **汇总合同成本**：按合同汇总年度成本条目
+- **关联合同文件**：在 Nextcloud Files 中关联合同文件
+- **将期限同步到您的日历**：提供包含每个期限的 ICS 订阅源，并导出 CSV/PDF
 
 ## 明确边界
 
-- 不是电子签名、起草或条款管理。
-- 不是采购或开票。
-- 不是公共招标法工作流。
+- 本应用不提供电子签名、合同起草或条款管理功能。
+- 本应用不提供采购或开票功能。
+- 本应用不提供公共招标法工作流。
 
 ## 环境要求
 
