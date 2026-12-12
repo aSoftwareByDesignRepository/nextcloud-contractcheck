@@ -16,7 +16,7 @@
 	<summary lang="pl">Proszę śledzić umowy i terminy wypowiedzenia w jednym rejestrze z przypomnieniami, dokumentami oraz rocznymi sumami kosztów.</summary>
 	<summary lang="sv">Avtalsregister: uppsägningsfrister, påminnelser, dokument och export</summary>
 	<summary lang="nb">Kontraktsregister: oppsigelsesfrister, påminnelser, dokumenter og eksport</summary>
-	<summary lang="pt">Registo de contratos: prazos de rescisão, lembretes, documentos e exportação</summary>
+	<summary lang="pt">Acompanhem contratos e prazos de rescisão num único registo com lembretes, documentos e totais anuais de custos.</summary>
 	<summary lang="tr">Sözleşme kaydı: fesih süreleri, hatırlatmalar, belgeler ve dışa aktarım</summary>
 	<summary lang="ru">Реестр договоров: сроки расторжения, напоминания, документы и экспорт</summary>
 	<summary lang="zh-hans">合同台账：解约期限、提醒、文件与导出</summary>
@@ -183,25 +183,25 @@ Deterministik bir son tarih motoru her sözleşme için bir sonraki fesih tarihi
 - MySQL veya PostgreSQL
 	]]></description>
 	<description lang="pt"><![CDATA[
-# ContractCheck: nunca mais percam uma janela de rescisão
+# Acompanhem todos os contratos e datas-limite de rescisão num único registo
 
-Todos os contratos num registo: prazos de denúncia e âncoras (fim de mês, fim de trimestre, fim de ano, fim de contrato, a qualquer momento), renovações automáticas, histórico de revisões, ficheiros Nextcloud ligados, rubricas de custo com totais anuais, exportação CSV/PDF e um feed ICS direto para o vosso calendário.
+Mantenham todos os contratos num único registo com prazos de denúncia-rescisão e âncoras (fim do mês, fim do trimestre, fim do ano, fim do contrato, a qualquer momento), renovações automáticas, histórico de revisões, ficheiros do Nextcloud ligados, registos de custos com totais anuais, exportação CSV/PDF e um feed ICS diretamente para o vosso calendário.
 
-Um motor determinista de prazos calcula a próxima data de rescisão de cada contrato: as renovações tácitas deixam de vos surpreender.
+Calculem a próxima data-limite de rescisão de cada contrato com um motor determinista de prazos, para que as renovações automáticas deixem de vos surpreender.
 
 ## Destaques
 
-- **Motor de prazos**: próxima data de rescisão calculada do prazo e da âncora, não de memória
-- **Renovações automáticas controladas**: saibam o que rola para diante e quando mudou da última vez
-- **Custos que acumulam**: rubricas de custo com totais anuais por contrato
-- **Documentos anexos**: liguem o ficheiro contratual no Nextcloud Files
-- **O vosso calendário também**: feed ICS de cada prazo; exportação CSV/PDF
+- **Calculem prazos a partir do contrato**: calculem a próxima data-limite de rescisão a partir do prazo de denúncia e da âncora, e não de memória
+- **Acompanhem as renovações automáticas**: saibam o que transita e quando mudou pela última vez
+- **Somem os custos dos contratos**: totalizem os registos de custos anualmente por contrato
+- **Anexem documentos**: liguem o ficheiro do contrato no Files do Nextcloud
+- **Sincronizem prazos com o vosso calendário**: disponibilizem um feed ICS de todos os prazos; exportem em CSV/PDF
 
 ## Limites claros
 
 - Não é assinatura eletrónica, redação nem gestão de cláusulas.
-- Não é procurement nem faturação.
-- Não são fluxos de contratação pública.
+- Não é gestão de compras nem faturação.
+- Não são fluxos de direito da contratação pública.
 
 ## Requisitos
 
