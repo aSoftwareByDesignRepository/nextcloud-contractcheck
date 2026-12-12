@@ -15,7 +15,7 @@
 	<summary lang="it">Tracci contratti e scadenze di disdetta in un unico registro con promemoria, documenti e totali annuali dei costi.</summary>
 	<summary lang="pl">Proszę śledzić umowy i terminy wypowiedzenia w jednym rejestrze z przypomnieniami, dokumentami oraz rocznymi sumami kosztów.</summary>
 	<summary lang="sv">Följ avtal och uppsägningsfrister i ett register med påminnelser, dokument och årliga kostnadssammanställningar.</summary>
-	<summary lang="nb">Kontraktsregister: oppsigelsesfrister, påminnelser, dokumenter og eksport</summary>
+	<summary lang="nb">Følg kontrakter og oppsigelsesfrister i ett register med påminnelser, dokumenter og årlige kostnadssammendrag</summary>
 	<summary lang="pt">Acompanhem contratos e prazos de rescisão num único registo com lembretes, documentos e totais anuais de custos.</summary>
 	<summary lang="tr">Sözleşme kaydı: fesih süreleri, hatırlatmalar, belgeler ve dışa aktarım</summary>
 	<summary lang="ru">Реестр договоров: сроки расторжения, напоминания, документы и экспорт</summary>
@@ -210,25 +210,25 @@ Calculem a próxima data-limite de rescisão de cada contrato com um motor deter
 - MySQL ou PostgreSQL
 	]]></description>
 	<description lang="nb"><![CDATA[
-# ContractCheck: glipp aldri en oppsigelsesfrist igjen
+# Følg hver kontrakt og hver oppsigelsesdato i ett register
 
-Alle kontrakter i ett register: oppsigelsesfrister og ankere (månedsslutt, kvartalsslutt, årsskifte, kontraktslutt, når som helst), automatiske fornyelser, revisjonshistorikk, lenkede Nextcloud-filer, kostnadsposter med årlige summer, CSV/PDF-eksport og en ICS-feed rett inn i kalenderen deres.
+Oppbevar hver kontrakt i ett register med oppsigelsesfrister og forankringer (månedsslutt, kvartalsslutt, årsslutt, kontraktslutt, når som helst), automatiske fornyelser, revisjonshistorikk, lenkede Nextcloud-filer, kostnadsposter med årlige summer, CSV-/PDF-eksport og en ICS-feed direkte inn i kalenderen deres.
 
-En deterministisk fristmotor beregner neste oppsigelsesdato for hver kontrakt, så stille fornyelser slutter å overraske.
+Beregn neste oppsigelsesdato for hver kontrakt med en deterministisk fristmotor, slik at automatiske fornyelser slutter å overraske dere.
 
 ## Høydepunkter
 
-- **Fristmotor**: neste oppsigelsesdato regnes ut fra frist og anker, ikke fra hukommelsen
-- **Auto-fornyelse under kontroll**: se hva som ruller videre og når det sist endret seg
-- **Kostnader som summeres**: kostnadsposter med årlige totaler per kontrakt
-- **Dokumenter vedlagt**: lenk kontraktsfilen i Nextcloud Filer
-- **Kalenderen deres også**: ICS-feed av alle frister; CSV/PDF-eksport
+- **Beregn frister fra kontrakten**: regn ut neste oppsigelsesdato fra oppsigelsesfristen og forankringen, ikke fra hukommelsen
+- **Følg automatiske fornyelser**: se hva som ruller videre og når det sist endret seg
+- **Summer kontraktskostnader**: summer kostnadsposter årlig per kontrakt
+- **Fest dokumenter**: lenk kontraktsfilen i Nextcloud Files
+- **Synkroniser frister til kalenderen deres**: lever en ICS-feed med alle frister; eksporter som CSV/PDF
 
 ## Klare grenser
 
-- Ikke e-signatur, utforming eller klausulstyring.
-- Ikke innkjøp eller fakturering.
-- Ikke arbeidsflyt for offentlige anskaffelser.
+- Ingen e-signatur, utforming eller klausulstyring.
+- Ingen anskaffelser eller fakturering.
+- Ingen arbeidsflyter for offentlige anskaffelser.
 
 ## Krav
 
