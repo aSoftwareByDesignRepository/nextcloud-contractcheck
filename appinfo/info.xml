@@ -9,7 +9,7 @@
 	<summary>Track contracts and cancellation deadlines in one register with reminders, documents and yearly cost rollups</summary>
 	<summary lang="de">Verwalten Sie Verträge in einem Register – mit Kündigungsfristen, Erinnerungen, Dokumenten und Jahreskosten im Überblick</summary>
 	<summary lang="fr">Suivez les contrats et les échéances de résiliation dans un seul registre avec des rappels, des documents et des totaux annuels de coûts</summary>
-	<summary lang="es">Registro de contratos: plazos de cancelación, recordatorios, documentos y exportación</summary>
+	<summary lang="es">Controle contratos y plazos de cancelación en un único registro con recordatorios, documentos y totales anuales de costes.</summary>
 	<summary lang="da">Kontraktregister: opsigelsesfrister, påmindelser, dokumenter og eksport</summary>
 	<summary lang="nl">Contractenregister: opzegtermijnen, herinneringen, documenten en export</summary>
 	<summary lang="it">Registro contratti: scadenze di disdetta, promemoria, documenti ed export</summary>
@@ -372,25 +372,25 @@ En deterministisk fristmaskine beregner den næste opsigelsesdato for hver kontr
 - MySQL eller PostgreSQL
 	]]></description>
 	<description lang="es"><![CDATA[
-# ContractCheck: no vuelva a perder una ventana de cancelación
+# Controle cada contrato y cada fecha límite de cancelación en un único registro
 
-Todos los contratos en un registro: plazos de preaviso y anclas (fin de mes, fin de trimestre, fin de año, fin de contrato, en cualquier momento), renovaciones automáticas, historial de revisiones, archivos Nextcloud vinculados, costes con totales anuales, exportación CSV/PDF y un feed ICS directo a su calendario.
+Conserve cada contrato en un único registro con plazos de preaviso y anclas (fin de mes, fin de trimestre, fin de año, fin de contrato, en cualquier momento), renovaciones automáticas, historial de revisiones, archivos de Nextcloud vinculados, entradas de costes con totales anuales, exportación CSV/PDF y un feed ICS directo a su calendario.
 
-Un motor determinista de fechas límite calcula la próxima fecha de cancelación de cada contrato: las renovaciones automáticas dejan de sorprender.
+Calcule la próxima fecha límite de cancelación de cada contrato con un motor determinista de plazos, para que las renovaciones automáticas dejen de sorprenderle.
 
-## Puntos fuertes
+## Aspectos destacados
 
-- **Motor de fechas límite**: próxima fecha de cancelación calculada desde el preaviso y el ancla, no de memoria
-- **Seguimiento de renovaciones**: sepa qué se renueva y cuándo cambió por última vez
-- **Costes que se acumulan**: entradas de coste con totales anuales por contrato
-- **Documentos adjuntos**: vincule el archivo contractual en Nextcloud Files
-- **Su calendario también**: feed ICS de cada fecha límite; exportación CSV/PDF
+- **Calcule los plazos desde el contrato**: calcule la próxima fecha límite de cancelación desde el plazo de preaviso y el ancla, no de memoria
+- **Controle las renovaciones automáticas**: sepa qué se renueva automáticamente y cuándo cambió por última vez
+- **Sume los costes de los contratos**: totalice las entradas de costes anualmente por contrato
+- **Adjunte documentos**: vincule el archivo del contrato en Nextcloud Files
+- **Sincronice los plazos con su calendario**: ofrezca un feed ICS de cada plazo; exporte como CSV/PDF
 
 ## Límites claros
 
 - No es firma electrónica, redacción ni gestión de cláusulas.
 - No es compras ni facturación.
-- No son flujos de contratación pública.
+- No es flujos de contratación pública.
 
 ## Requisitos
 
