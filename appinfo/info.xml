@@ -10,7 +10,7 @@
 	<summary lang="de">Verwalten Sie Verträge in einem Register – mit Kündigungsfristen, Erinnerungen, Dokumenten und Jahreskosten im Überblick</summary>
 	<summary lang="fr">Suivez les contrats et les échéances de résiliation dans un seul registre avec des rappels, des documents et des totaux annuels de coûts</summary>
 	<summary lang="es">Controle contratos y plazos de cancelación en un único registro con recordatorios, documentos y totales anuales de costes.</summary>
-	<summary lang="da">Kontraktregister: opsigelsesfrister, påmindelser, dokumenter og eksport</summary>
+	<summary lang="da">Hold styr på kontrakter og opsigelsesfrister i ét register med påmindelser, dokumenter og årlige omkostningssummer.</summary>
 	<summary lang="nl">Houd contracten en opzegtermijnen bij in één register, met herinneringen, documenten en jaarlijkse kostensamenvattingen</summary>
 	<summary lang="it">Tracci contratti e scadenze di disdetta in un unico registro con promemoria, documenti e totali annuali dei costi.</summary>
 	<summary lang="pl">Proszę śledzić umowy i terminy wypowiedzenia w jednym rejestrze z przypomnieniami, dokumentami oraz rocznymi sumami kosztów.</summary>
@@ -345,25 +345,25 @@ Bereken de volgende opzegdatum voor elk contract met een deterministische termij
 - MySQL of PostgreSQL
 	]]></description>
 	<description lang="da"><![CDATA[
-# ContractCheck: glem aldrig en opsigelsesfrist igen
+# Hold styr på hver kontrakt og hver opsigelsesdato i ét register
 
-Alle kontrakter i ét register: opsigelsesvarsler og ankre (månedsslut, kvartalsslut, årsskifte, kontraktudløb, når som helst), automatiske fornyelser, revisionshistorik, linkede Nextcloud-filer, omkostningsposter med årlige totaler, CSV/PDF-eksport og et ICS-feed direkte ind i jeres kalender.
+Saml hver kontrakt i ét register med opsigelsesvarsler og ankre (månedsslut, kvartalsslut, årsslut, kontraktsslut, når som helst), automatiske fornyelser, revisionshistorik, linkede Nextcloud-filer, omkostningsposter med årlige summer, CSV/PDF-eksport og et ICS-feed direkte ind i Jeres kalender.
 
-En deterministisk fristmaskine beregner den næste opsigelsesdato for hver kontrakt, så automatiske fornyelser ikke længere overrasker.
+Beregn den næste opsigelsesdato for hver kontrakt med en deterministisk fristmotor, så automatiske fornyelser ikke længere overrasker.
 
-## Highlights
+## Højdepunkter
 
-- **Fristmaskine**: næste opsigelsesdato beregnes af varsel og anker, ikke af hukommelse
-- **Auto-fornyelse under kontrol**: se hvad der ruller videre og hvornår det sidst ændrede sig
-- **Omkostninger der lægges sammen**: omkostningsposter med årlige totaler pr. kontrakt
-- **Dokumenter vedhæftet**: link kontraktfilen i Nextcloud Filer
-- **Også jeres kalender**: ICS-feed af alle frister; CSV/PDF-eksport
+- **Beregn frister ud fra kontrakten**: beregn den næste opsigelsesdato ud fra opsigelsesvarsel og anker, ikke ud fra hukommelsen
+- **Følg de automatiske fornyelser**: se, hvad der ruller videre, og hvornår indholdet sidst ændrede sig
+- **Saml kontraktomkostninger**: summer omkostningsposter årligt pr. kontrakt
+- **Vedhæft dokumenter**: link kontraktfilen i Nextcloud Files
+- **Synkronisér frister med Jeres kalender**: lever et ICS-feed med alle frister; eksportér som CSV/PDF
 
 ## Klare grænser
 
-- Ikke e-underskrift, udarbejdelse eller klausulstyring.
+- Ikke e-signatur, udarbejdelse eller klausulstyring.
 - Ikke indkøb eller fakturering.
-- Ikke workflows for offentlige udbud.
+- Ikke arbejdsgange for offentlige udbud.
 
 ## Krav
 
