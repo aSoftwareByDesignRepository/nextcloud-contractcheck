@@ -13,7 +13,7 @@
 	<summary lang="da">Kontraktregister: opsigelsesfrister, påmindelser, dokumenter og eksport</summary>
 	<summary lang="nl">Houd contracten en opzegtermijnen bij in één register, met herinneringen, documenten en jaarlijkse kostensamenvattingen</summary>
 	<summary lang="it">Tracci contratti e scadenze di disdetta in un unico registro con promemoria, documenti e totali annuali dei costi.</summary>
-	<summary lang="pl">Rejestr umów: terminy wypowiedzenia, przypomnienia, dokumenty i eksport</summary>
+	<summary lang="pl">Proszę śledzić umowy i terminy wypowiedzenia w jednym rejestrze z przypomnieniami, dokumentami oraz rocznymi sumami kosztów.</summary>
 	<summary lang="sv">Avtalsregister: uppsägningsfrister, påminnelser, dokument och export</summary>
 	<summary lang="nb">Kontraktsregister: oppsigelsesfrister, påminnelser, dokumenter og eksport</summary>
 	<summary lang="pt">Registo de contratos: prazos de rescisão, lembretes, documentos e exportação</summary>
@@ -264,25 +264,25 @@ En deterministisk deadlinemotor räknar ut nästa uppsägningsdatum för varje a
 - MySQL eller PostgreSQL
 	]]></description>
 	<description lang="pl"><![CDATA[
-# ContractCheck: nigdy więcej przegapionego terminu wypowiedzenia
+# Śledzenie każdej umowy i daty wypowiedzenia w jednym rejestrze
 
-Wszystkie umowy w jednym rejestrze: okresy wypowiedzenia i kotwice (koniec miesiąca, koniec kwartału, koniec roku, koniec umowy, w każdej chwili), automatyczne odnowienia, historia zmian, powiązane pliki Nextcloud, pozycje kosztowe z rocznymi podsumowaniami, eksport CSV/PDF i kanał ICS prosto do Waszego kalendarza.
+Proszę przechowywać każdą umowę w jednym rejestrze z okresami wypowiedzenia i kotwicami (koniec miesiąca, koniec kwartału, koniec roku, koniec umowy, w każdej chwili), automatycznymi odnowieniami, historią zmian, powiązanymi plikami Nextcloud, pozycjami kosztowymi z rocznymi sumami, eksportem CSV/PDF oraz kanałem ICS bezpośrednio w Państwa kalendarzu.
 
-Deterministyczny silnik terminów liczy najbliższą datę wypowiedzenia dla każdej umowy: ciche przedłużenia przestają Was zaskakiwać.
+Proszę obliczać następną datę wypowiedzenia dla każdej umowy za pomocą deterministycznego silnika terminów, aby automatyczne odnowienia przestawały Państwa zaskakiwać.
 
-## Mocne strony
+## Najważniejsze funkcje
 
-- **Silnik terminów**: najbliższa data wypowiedzenia liczona z okresu i kotwicy, nie z pamięci
-- **Auto-odnowienia pod kontrolą**: wiecie, co się przedłuża i kiedy ostatnio się zmieniło
-- **Koszty, które się sumują**: pozycje kosztowe z rocznymi sumami na umowę
-- **Dokumenty dołączone**: podepnijcie plik umowy w Nextcloud Files
-- **Wasz kalendarz też**: kanał ICS wszystkich terminów; eksport CSV/PDF
+- **Obliczanie terminów z umowy**: obliczanie następnej daty wypowiedzenia na podstawie okresu wypowiedzenia i kotwicy, nie z pamięci
+- **Śledzenie automatycznych odnowień**: wiedza o tym, co się przedłuża i kiedy ostatnio się zmieniło
+- **Sumowanie kosztów umów**: roczne sumy pozycji kosztowych dla każdej umowy
+- **Dołączanie dokumentów**: powiązanie pliku umowy w Nextcloud Files
+- **Synchronizowanie terminów z Państwa kalendarzem**: udostępnianie kanału ICS wszystkich terminów; eksport jako CSV/PDF
 
-## Jasne granice
+## Jasne ograniczenia
 
-- Nie jest to e-podpis, redakcja ani zarządzanie klauzulami.
-- Nie jest to procurement ani fakturowanie.
-- Nie są to workflow prawa zamówień publicznych.
+- Nie jest to podpis elektroniczny, redagowanie ani zarządzanie klauzulami.
+- Nie jest to obsługa zamówień ani fakturowanie.
+- Nie są to procesy prawa zamówień publicznych.
 
 ## Wymagania
 
