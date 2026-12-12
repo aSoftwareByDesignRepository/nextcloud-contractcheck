@@ -8,7 +8,7 @@
 	<name>ContractCheck</name>
 	<summary>Track contracts and cancellation deadlines in one register with reminders, documents and yearly cost rollups</summary>
 	<summary lang="de">Verwalten Sie Verträge in einem Register – mit Kündigungsfristen, Erinnerungen, Dokumenten und Jahreskosten im Überblick</summary>
-	<summary lang="fr">Registre des contrats : échéances de résiliation, rappels, documents et export</summary>
+	<summary lang="fr">Suivez les contrats et les échéances de résiliation dans un seul registre avec des rappels, des documents et des totaux annuels de coûts</summary>
 	<summary lang="es">Registro de contratos: plazos de cancelación, recordatorios, documentos y exportación</summary>
 	<summary lang="da">Kontraktregister: opsigelsesfrister, påmindelser, dokumenter og eksport</summary>
 	<summary lang="nl">Contractenregister: opzegtermijnen, herinneringen, documenten en export</summary>
@@ -399,25 +399,25 @@ Un motor determinista de fechas límite calcula la próxima fecha de cancelació
 - MySQL o PostgreSQL
 	]]></description>
 	<description lang="fr"><![CDATA[
-# ContractCheck : ne manquez plus jamais une fenêtre de résiliation
+# Suivez chaque contrat et chaque date limite de résiliation dans un seul registre.
 
-Tous les contrats dans un registre : préavis et ancres (fin de mois, fin de trimestre, fin d'année, fin de contrat, à tout moment), renouvellements automatiques, historique des révisions, fichiers Nextcloud liés, coûts avec totaux annuels, export CSV/PDF et un flux ICS directement dans votre calendrier.
+Conservez chaque contrat dans un seul registre avec des préavis et des ancres (fin de mois, fin de trimestre, fin d’année, fin de contrat, à tout moment), des renouvellements automatiques, un historique des révisions, des fichiers Nextcloud liés, des entrées de coûts avec totaux annuels, un export CSV/PDF et un flux ICS directement dans votre calendrier.
 
-Un moteur d'échéances déterministe calcule la prochaine date limite de résiliation pour chaque contrat : les reconductions ne vous surprennent plus.
+Calculez la prochaine date limite de résiliation pour chaque contrat avec un moteur d’échéances déterministe, afin que les renouvellements automatiques ne vous surprennent plus.
 
 ## Points forts
 
-- **Moteur d'échéances** : prochaine date limite calculée depuis le préavis et l'ancre, pas de mémoire
-- **Suivi des reconductions** : sachez ce qui se renouvelle et quand ça a changé
-- **Coûts consolidés** : entrées de coûts avec totaux annuels par contrat
-- **Documents attachés** : liez le fichier contractuel dans Nextcloud Files
-- **Votre calendrier aussi** : flux ICS de chaque échéance ; export CSV/PDF
+- **Calculez les échéances à partir du contrat** : calculez la prochaine date limite de résiliation à partir du préavis et de l’ancre, pas de mémoire
+- **Suivez les renouvellements automatiques** : sachez ce qui se reconduit et quand cela a changé pour la dernière fois
+- **Totalisez les coûts des contrats** : totalisez les entrées de coûts chaque année par contrat
+- **Joignez des documents** : liez le fichier du contrat dans Nextcloud Files
+- **Synchronisez les échéances avec votre calendrier** : fournissez un flux ICS de chaque échéance ; exportez en CSV/PDF
 
 ## Limites claires
 
 - Pas de signature électronique, de rédaction ni de gestion de clauses.
-- Pas d'achats ni de facturation.
-- Pas de workflows de marchés publics.
+- Pas d’achats ni de facturation.
+- Pas de flux de travail de droit des marchés publics.
 
 ## Prérequis
 
