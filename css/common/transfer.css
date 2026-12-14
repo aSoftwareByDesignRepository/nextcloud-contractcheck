@@ -189,8 +189,8 @@
 }
 
 #content #app-content .cc-form-row .cc-transfer-dropzone:focus-visible {
-	outline: var(--cc-focus, 3px solid var(--color-primary-element));
-	outline-offset: var(--cc-focus-offset, 2px);
+	outline: 3px solid var(--color-primary-element, #0082c9);
+	outline-offset: 2px;
 }
 
 .cc-transfer-dropzone__icon {
