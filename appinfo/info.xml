@@ -7,34 +7,34 @@
 	<id>contractcheck</id>
 	<name>ContractCheck</name>
 	<summary>Track contracts and cancellation deadlines in one register with reminders, documents and yearly cost rollups</summary>
-	<summary lang="de">Verwalten Sie Verträge in einem Register – mit Kündigungsfristen, Erinnerungen, Dokumenten und Jahreskosten im Überblick</summary>
-	<summary lang="fr">Suivez les contrats et les échéances de résiliation dans un seul registre avec des rappels, des documents et des totaux annuels de coûts</summary>
+	<summary lang="de">Verwalten Sie Verträge in einem Register mit Kündigungsfristen, Erinnerungen, Dokumenten und Jahreskosten</summary>
+	<summary lang="fr">Suivez contrats et échéances de résiliation dans un seul registre, avec rappels, documents et totaux annuels de coûts.</summary>
 	<summary lang="es">Controle contratos y plazos de cancelación en un único registro con recordatorios, documentos y totales anuales de costes.</summary>
-	<summary lang="da">Hold styr på kontrakter og opsigelsesfrister i ét register med påmindelser, dokumenter og årlige omkostningssummer.</summary>
-	<summary lang="nl">Houd contracten en opzegtermijnen bij in één register, met herinneringen, documenten en jaarlijkse kostensamenvattingen</summary>
-	<summary lang="it">Tracci contratti e scadenze di disdetta in un unico registro con promemoria, documenti e totali annuali dei costi.</summary>
-	<summary lang="pl">Proszę śledzić umowy i terminy wypowiedzenia w jednym rejestrze z przypomnieniami, dokumentami oraz rocznymi sumami kosztów.</summary>
-	<summary lang="sv">Följ avtal och uppsägningsfrister i ett register med påminnelser, dokument och årliga kostnadssammanställningar.</summary>
-	<summary lang="nb">Følg kontrakter og oppsigelsesfrister i ett register med påminnelser, dokumenter og årlige kostnadssammendrag</summary>
-	<summary lang="pt">Acompanhem contratos e prazos de rescisão num único registo com lembretes, documentos e totais anuais de custos.</summary>
-	<summary lang="tr">İzleyin sözleşmelerinizi ve fesih son tarihlerinizi tek kayıtta; hatırlatmalar, belgeler ve yıllık maliyet-toplamlarıyla birlikte tutun.</summary>
-	<summary lang="ru">Отслеживайте договоры и сроки расторжения в одном реестре с напоминаниями, документами и годовыми итогами затрат.</summary>
+	<summary lang="da">Administrér kontrakter i ét register med opsigelsesfrister, påmindelser, dokumenter og årlige omkostninger</summary>
+	<summary lang="nl">Houd contracten en opzegtermijnen bij in één register, met herinneringen, documenten en jaarlijkse kostensamenvattingen.</summary>
+	<summary lang="it">Contratti e scadenze di disdetta in un unico registro Nextcloud, con promemoria, documenti e costi annuali.</summary>
+	<summary lang="pl">Śledzenie umów i terminów wypowiedzenia w jednym rejestrze: przypomnienia, dokumenty i roczne sumy kosztów.</summary>
+	<summary lang="sv">Följ avtal och uppsägningsfrister i ett register, med påminnelser, dokument och årliga kostnadssammanställningar.</summary>
+	<summary lang="nb">Følg kontrakter og oppsigelsesfrister i ett register, med påminnelser, dokumenter og årlige kostnadssummer.</summary>
+	<summary lang="pt">Acompanhe contratos e prazos de rescisão num único registo, com lembretes, documentos e totais anuais de custos.</summary>
+	<summary lang="tr">Sözleşmeleri ve fesih son tarihlerini hatırlatmalar, belgeler ve yıllık maliyet toplamlarıyla tek kayıtta izleyin</summary>
+	<summary lang="ru">Управляйте договорами в одном реестре со сроками расторжения, напоминаниями, документами и годовыми затратами</summary>
 	<summary lang="zh-hans">在一个台账中跟踪合同和解约期限，并获得提醒、关联文件和年度成本汇总</summary>
-	<summary lang="zh-hant">在一個登記冊中追蹤合約與解約期限，含提醒、文件與年度費用彙總</summary>
+	<summary lang="zh-hant">在一個登記冊中追蹤合約與取消期限，包含提醒、文件與年度費用彙總。</summary>
 	<description><![CDATA[
 # Track every contract and cancel-by date in one register
 
-Keep every contract in one register with notice periods and anchors (month end, quarter end, year end, contract end, anytime), automatic renewals, revision history, linked Nextcloud files, cost entries with yearly rollups, CSV/PDF export and an ICS feed straight into your calendar.
+Keep every contract in one register with notice periods and anchors (month end, quarter end, year end, contract end, anytime). Track automatic renewals and revision history. Link Nextcloud files to each contract. Record cost entries with yearly rollups. Export as CSV or PDF. Provide an ICS feed of deadlines straight into your calendar.
 
-Compute the next cancel-by date for every contract with a deterministic deadline engine, so auto-renewals stop surprising you.
+Compute the next cancel-by date for every contract with a deterministic deadline engine. Automatic renewals then stop surprising you.
 
 ## Highlights
 
-- **Compute deadlines from the contract**: calculate the next cancel-by date from notice period and anchor, not from memory
-- **Track auto-renewals**: know what rolls over and when it last changed
+- **Compute deadlines from the contract**: calculate the next cancel-by date from the notice period and anchor, not from memory
+- **Track automatic renewals**: see what rolls over, and when it last changed
 - **Roll up contract costs**: total cost entries yearly per contract
 - **Attach documents**: link the contract file in Nextcloud Files
-- **Sync deadlines to your calendar**: provide an ICS feed of every deadline; export as CSV/PDF
+- **Sync deadlines to your calendar**: provide an ICS feed of every deadline, and export as CSV or PDF
 
 ## Clear limits
 
@@ -46,67 +46,68 @@ Compute the next cancel-by date for every contract with a deterministic deadline
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
-- MySQL or PostgreSQL]]></description>
+- MySQL or PostgreSQL
+]]></description>
 	<description lang="de"><![CDATA[
-# Verpassen Sie keine Kündigungsfrist mehr.
+# Keine Kündigungsfrist mehr verpassen
 
-Alle Verträge in einem Register: Kündigungsfristen mit Ankern (Monatsende, Quartalsende, Jahresende, Vertragsende, jederzeit), automatische Verlängerungen, Änderungshistorie, verknüpfte Nextcloud-Dateien, Kostenpositionen mit Jahressummen, CSV/PDF-Export und ein ICS-Feed direkt in Ihren Kalender.
+Alle Verträge stehen in einem Register. Dazu gehören Kündigungsfristen mit Ankern (Monatsende, Quartalsende, Jahresende, Vertragsende, jederzeit), automatische Verlängerungen, Änderungshistorie, verknüpfte Nextcloud-Dateien, Kostenpositionen mit Jahressummen, CSV- und PDF-Export sowie ein ICS-Feed direkt in Ihren Kalender.
 
-Eine deterministische Fristen-Engine rechnet den nächsten Kündigungstermin für jeden Vertrag, damit Auto-Verlängerungen Sie nicht mehr überraschen.
+Eine deterministische Fristen-Engine rechnet den nächsten Kündigungstermin für jeden Vertrag. Automatische Verlängerungen überraschen Sie so nicht mehr.
 
 ## Highlights
 
-- **Fristen-Engine**: nächster Kündigungstermin aus Frist und Anker berechnet, nicht aus dem Gedächtnis
-- **Behalten Sie automatische Verlängerungen im Blick**: Sie sehen, was sich verlängert und wann sich zuletzt etwas geändert hat
-- **Kosten, die sich aufsummieren**: Kostenpositionen mit Jahressummen je Vertrag
-- **Verknüpfen Sie Dokumente direkt**: Binden Sie die Vertragsdatei aus Nextcloud Files ein
-- **Auch Ihr Kalender**: ICS-Feed aller Fristen; CSV/PDF-Export
+- **Fristen aus dem Vertrag berechnen.** Der nächste Kündigungstermin folgt aus Frist und Anker, nicht aus dem Gedächtnis.
+- **Automatische Verlängerungen im Blick behalten.** Sie sehen, was sich verlängert und wann sich zuletzt etwas geändert hat.
+- **Kosten je Vertrag aufsummieren.** Kostenpositionen mit Jahressummen pro Vertrag.
+- **Dokumente direkt verknüpfen.** Binden Sie die Vertragsdatei aus Nextcloud Files ein.
+- **Fristen im eigenen Kalender.** ICS-Feed aller Fristen plus CSV- und PDF-Export.
 
 ## Klare Grenzen
 
-- Keine E-Signatur, kein Entwurf, kein Klauselmanagement.
-- Kein Einkauf und keine Rechnungsstellung.
-- Keine Workflows für öffentliches Vergaberecht.
+- Keine E-Signatur, kein Entwurf und kein Klauselmanagement.
+- Keine Beschaffung und keine Rechnungsstellung.
+- Keine Abläufe für öffentliches Vergaberecht.
 
 ## Voraussetzungen
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL oder PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="zh-hant"><![CDATA[
-# 在一個登記冊中追蹤每份合約與取消截止日期
+# 在一個登記冊中追蹤每份合約與取消截止日
 
-在一個登記冊中保存每份合約，含通知期間與錨點（月末、季末、年末、合約結束、隨時）、自動續約、修訂歷史、已連結的 Nextcloud 檔案、具年度彙總的費用條目、CSV/PDF 匯出，以及直接進入您行事曆的 ICS 訂閱源。
+每份合約都保存在同一個登記冊，包含通知期間與錨點（月末、季末、年末、合約結束或隨時可取消）、自動續約、修訂歷史、已連結的 Nextcloud 檔案、具年度彙總的費用記錄、CSV 與 PDF 匯出，以及可直接加入行事曆的 ICS 訂閱源。
 
-以確定性期限引擎為每份合約計算下一次取消截止日期，讓自動續約不再讓您措手不及。
+系統以確定性的期限引擎為每份合約計算下一次取消截止日，自動續約不再讓您措手不及。
 
 ## 亮點
 
-- **由合約計算期限**：依通知期間與錨點計算下一次取消截止日期，不靠記憶
-- **追蹤自動續約**：知道哪些會續約，以及上次何時變更
-- **彙總合約費用**：依每份合約按年彙總費用條目
-- **附加文件**：在 Nextcloud Files 中連結合約檔案
-- **將期限同步到您的行事曆**：提供每個期限的 ICS 訂閱源；匯出為 CSV/PDF
+- **由合約內容計算期限**：依通知期間與錨點計算下一次取消截止日，不依賴記憶
+- **追蹤自動續約**：清楚知道哪些合約會自動續約，以及上次變更時間
+- **彙總合約費用**：逐份合約按年彙總結費記錄
+- **附加文件**：在 Nextcloud 檔案連結合約檔案
+- **將期限同步到行事曆**：提供每個期限的 ICS 訂閱源，並可匯出 CSV 或 PDF
 
-## 明確邊界
+## 明確限制
 
-- 不是電子簽名、起草或條款管理。
-- 不是採購或開票。
-- 不是公共招標法工作流程。
+- 不是電子簽名、合約起草或條款管理工具。
+- 不是採購或開票系統。
+- 不是公共招標法規流程工具。
 
 ## 環境需求
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL 或 PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="zh-hans"><![CDATA[
 # 在一个台账中跟踪每份合同和每个解约截止日期
 
-将每份合同保存在一个台账中，并记录通知期和锚点（月末、季末、年末、合同结束或随时）、自动续约、修订历史和关联的 Nextcloud 文件；录入成本条目并汇总年度成本，导出 CSV/PDF，并通过 ICS 订阅源将期限同步到您的日历。
+所有合同放在一个台账里。记录通知期和锚点（月末、季末、年末、合同结束或随时），自动续约、修订历史和关联的 Nextcloud 文件都记全。成本按条目录入，年度汇总直接看。还能导出 CSV/PDF，用 ICS 把截止日期同步到您的日历。
 
-使用确定性的期限引擎为每份合同计算下一个解约截止日期，让自动续约不再令您措手不及。
+每份合同的下一次解约截止日期都由确定的规则算出来，自动续约不会再突然出现。
 
 ## 亮点
 
@@ -114,7 +115,7 @@ Eine deterministische Fristen-Engine rechnet den nächsten Kündigungstermin fü
 - **跟踪自动续约**：了解哪些合同会自动续约，以及它们上次何时发生变动
 - **汇总合同成本**：按合同汇总年度成本条目
 - **关联合同文件**：在 Nextcloud Files 中关联合同文件
-- **将期限同步到您的日历**：提供包含每个期限的 ICS 订阅源，并导出 CSV/PDF
+- **截止日期进您的日历**：ICS 源包含每个期限，也可导出 CSV/PDF
 
 ## 明确边界
 
@@ -129,52 +130,51 @@ Eine deterministische Fristen-Engine rechnet den nächsten Kündigungstermin fü
 - MySQL 或 PostgreSQL
 	]]></description>
 	<description lang="ru"><![CDATA[
+# Не пропускайте больше ни одного срока расторжения.
 
-# Отслеживайте каждый договор и каждую дату расторжения в одном реестре
+Все договоры в одном реестре: сроки расторжения с якорями (конец месяца, конец квартала, конец года, конец договора, в любое время), автоматические продления, история изменений, связанные файлы Nextcloud, статьи затрат с годовыми суммами, экспорт в CSV и PDF и лента ICS прямо в ваш календарь.
 
-Ведите каждый договор в одном реестре со сроками уведомления и привязками (конец месяца, конец квартала, конец года, конец договора, в любой момент), автоматическими продлениями, историей изменений, связанными файлами Nextcloud, статьями затрат с годовыми итогами, экспортом в CSV/PDF и лентой ICS прямо в ваш календарь.
+Детерминированный механизм сроков считает ближайшую дату расторжения по каждому договору, чтобы автоматические продления больше не заставали вас врасплох.
 
-Рассчитывайте для каждого договора следующую дату расторжения с помощью детерминированного движка сроков, чтобы автоматические продления больше не становились для вас сюрпризом.
+## Highlights
 
-## Основные возможности
+- **Механизм сроков**: ближайшая дата расторжения считается из срока и якоря, а не по памяти
+- **Следите за автоматическими продлениями**: вы видите, что продлевается и когда в последний раз что-то менялось
+- **Затраты, которые суммируются**: статьи затрат с годовыми суммами по каждому договору
+- **Привязывайте документы прямо**: встраивайте файл договора из Файлов Nextcloud
+- **Также в вашем календаре**: лента ICS со всеми сроками; экспорт в CSV и PDF
 
-- **Рассчитывайте сроки из договора**: вычисляйте следующую дату расторжения по сроку уведомления и привязке, а не по памяти
-- **Отслеживайте автоматические продления**: знайте, что продлевается и когда оно в последний раз менялось
-- **Суммируйте затраты по договорам**: подводите годовые итоги по статьям затрат для каждого договора
-- **Прикрепляйте документы**: привязывайте файл договора в Nextcloud Files
-- **Синхронизируйте сроки с вашим календарём**: предоставляйте ленту ICS со всеми сроками; экспортируйте данные в CSV/PDF
+## Ясные границы
 
-## Чёткие границы
-
-- Не электронная подпись, не составление договоров и не управление условиями.
-- Не закупки и не выставление счетов.
-- Не рабочие процессы публичных тендеров.
+- Без электронной подписи, без черновиков, без управления пунктами.
+- Без закупок и без выставления счетов.
+- Без сценариев для публичных закупок.
 
 ## Требования
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL или PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="tr"><![CDATA[
-# İzleyin her sözleşmenizi ve fesih tarihinizi tek bir kayıtta
+# Her sözleşmeyi ve fesih tarihini tek kayıtta izleyin
 
-Tüm sözleşmelerinizi tek kayıtta tutun; bildirim süreleri ve çapaları (ay sonu, çeyrek sonu, yıl sonu, sözleşme sonu, her zaman) ekleyin. Otomatik yenilemeleri, revizyon geçmişini, bağlı Nextcloud dosyalarını, yıllık toplamlı maliyet kayıtlarını, CSV/PDF dışa aktarımını ve takviminize doğrudan giden bir ICS akışını kullanın.
+Tüm sözleşmelerinizi bildirim süreleri ve çapaları (ay sonu, çeyrek sonu, yıl sonu, sözleşme sonu, her zaman) ile tek kayıtta tutun. Otomatik yenilemeleri ve revizyon geçmişini izleyin. Her sözleşmeye Nextcloud dosyalarını bağlayın. Maliyet kayıtlarını yıllık toplamlarla tutun. CSV ya da PDF olarak dışa aktarın. Son tarihlerin ICS akışını takviminize doğrudan sunun.
 
-Her sözleşme için sonraki fesih tarihini deterministik bir son tarih motoruyla hesaplayın; böylece otomatik yenilemeler sizi artık şaşırtmasın.
+Her sözleşme için sonraki fesih tarihini deterministik bir son tarih motoruyla hesaplayın. Otomatik yenilemeler sizi o zaman şaşırtmaz.
 
-## Öne çıkanlar
+## Öne çıkan işlevler
 
-- **Son tarihleri sözleşmeden hesaplayın**: sonraki fesih tarihini bildirim süresi ve çapadan hesaplayın, belleğinizden değil
-- **Otomatik yenilemeleri izleyin**: neyin yenilendiğini ve en son ne zaman değiştiğini bilin
-- **Sözleşme maliyetlerinizi toplayın**: maliyet kayıtlarını sözleşme başına yıllık olarak toplayın
-- **Belgeleri ekleyin**: sözleşme dosyasını Nextcloud Files içinde bağlayın
-- **Son tarihleri takviminizle eşitleyin**: her son tarih için bir ICS akışı sağlayın; CSV/PDF olarak dışa aktarın
+- **Son tarihleri sözleşmeden hesaplayın**: sonraki fesih tarihini bildirim süresi ve çapadan hesaplarsınız, hafızanızdan değil
+- **Otomatik yenilemeleri izleyin**: neyin devam ettiğini ve en son ne zaman değiştiğini görürsünüz
+- **Sözleşme maliyetlerini toplayın**: maliyet kayıtlarını sözleşme başına yıllık olarak toplarsınız
+- **Belgeleri ekleyin**: sözleşme dosyasını Nextcloud Dosyalar içinde bağlarsınız
+- **Son tarihleri takviminizle eşitleyin**: her son tarih için ICS akışı sunarsınız ve CSV ya da PDF olarak dışa aktarırsınız
 
-## Net sınırlar
+## Açık sınırlar
 
-- Elektronik imza, taslak hazırlama veya madde yönetimi değildir.
-- Tedarik veya faturalandırma değildir.
+- Elektronik imza, taslak hazırlama ya da madde yönetimi değildir.
+- Tedarik ya da faturalandırma değildir.
 - Kamu ihale hukuku iş akışları değildir.
 
 ## Gereksinimler
@@ -184,19 +184,19 @@ Her sözleşme için sonraki fesih tarihini deterministik bir son tarih motoruyl
 - MySQL veya PostgreSQL
 ]]></description>
 	<description lang="pt"><![CDATA[
-# Acompanhem todos os contratos e datas-limite de rescisão num único registo
+# Todos os contratos e respetivas datas-limite de rescisão num único registo
 
-Mantenham todos os contratos num único registo com prazos de denúncia-rescisão e âncoras (fim do mês, fim do trimestre, fim do ano, fim do contrato, a qualquer momento), renovações automáticas, histórico de revisões, ficheiros do Nextcloud ligados, registos de custos com totais anuais, exportação CSV/PDF e um feed ICS diretamente para o vosso calendário.
+Mantenha todos os contratos num único registo, com prazos de denúncia e âncoras (fim do mês, fim do trimestre, fim do ano, fim do contrato ou a qualquer momento). Acompanhe renovações automáticas e histórico de revisões. Ligue ficheiros do Nextcloud a cada contrato. Registe custos com totais anuais. Exporte em CSV ou PDF. Disponibilize um feed ICS dos prazos diretamente no seu calendário.
 
-Calculem a próxima data-limite de rescisão de cada contrato com um motor determinista de prazos, para que as renovações automáticas deixem de vos surpreender.
+Calcule a próxima data-limite de rescisão de cada contrato com um motor determinista de prazos. As renovações automáticas deixam então de o surpreender.
 
 ## Destaques
 
-- **Calculem prazos a partir do contrato**: calculem a próxima data-limite de rescisão a partir do prazo de denúncia e da âncora, e não de memória
-- **Acompanhem as renovações automáticas**: saibam o que transita e quando mudou pela última vez
-- **Somem os custos dos contratos**: totalizem os registos de custos anualmente por contrato
-- **Anexem documentos**: liguem o ficheiro do contrato no Files do Nextcloud
-- **Sincronizem prazos com o vosso calendário**: disponibilizem um feed ICS de todos os prazos; exportem em CSV/PDF
+- **Prazos calculados a partir do contrato**: a próxima data-limite de rescisão é calculada a partir do prazo de denúncia e da âncora, não de memória
+- **Renovações automáticas acompanhadas**: veja o que transita e quando mudou pela última vez
+- **Custos dos contratos somados**: registos de custos totalizados anualmente, por contrato
+- **Documentos anexados**: ficheiro do contrato ligado nos Ficheiros do Nextcloud
+- **Prazos sincronizados com o seu calendário**: feed ICS de todos os prazos e exportação em CSV/PDF
 
 ## Limites claros
 
@@ -213,44 +213,44 @@ Calculem a próxima data-limite de rescisão de cada contrato com um motor deter
 	<description lang="nb"><![CDATA[
 # Følg hver kontrakt og hver oppsigelsesdato i ett register
 
-Oppbevar hver kontrakt i ett register med oppsigelsesfrister og forankringer (månedsslutt, kvartalsslutt, årsslutt, kontraktslutt, når som helst), automatiske fornyelser, revisjonshistorikk, lenkede Nextcloud-filer, kostnadsposter med årlige summer, CSV-/PDF-eksport og en ICS-feed direkte inn i kalenderen deres.
+Oppbevar hver kontrakt i ett register, med oppsigelsesfrister og forankringer som månedsslutt, kvartalsslutt, årsslutt, kontraktslutt og når som helst. Du får automatiske fornyelser, revisjonshistorikk, lenkede Nextcloud-filer, kostnadsposter med årlige summer, CSV- og PDF-eksport, og en ICS-feed rett inn i kalenderen din.
 
-Beregn neste oppsigelsesdato for hver kontrakt med en deterministisk fristmotor, slik at automatiske fornyelser slutter å overraske dere.
+Beregn neste oppsigelsesdato for hver kontrakt med en deterministisk fristmotor, slik at automatiske fornyelser slutter å overraske deg.
 
 ## Høydepunkter
 
-- **Beregn frister fra kontrakten**: regn ut neste oppsigelsesdato fra oppsigelsesfristen og forankringen, ikke fra hukommelsen
-- **Følg automatiske fornyelser**: se hva som ruller videre og når det sist endret seg
-- **Summer kontraktskostnader**: summer kostnadsposter årlig per kontrakt
-- **Fest dokumenter**: lenk kontraktsfilen i Nextcloud Files
-- **Synkroniser frister til kalenderen deres**: lever en ICS-feed med alle frister; eksporter som CSV/PDF
+- **Beregn frister fra kontrakten**: regn ut neste oppsigelsesdato fra oppsigelsesfristen og forankringen, ikke fra hukommelsen din.
+- **Følg automatiske fornyelser**: se hva som ruller videre, og når det sist endret seg.
+- **Summer kontraktskostnader**: summer kostnadsposter årlig per kontrakt.
+- **Fest dokumenter**: lenk kontraktsfilen i Nextcloud Files.
+- **Synkroniser frister til kalenderen din**: lever en ICS-feed med alle frister, og eksporter som CSV eller PDF.
 
 ## Klare grenser
 
 - Ingen e-signatur, utforming eller klausulstyring.
 - Ingen anskaffelser eller fakturering.
-- Ingen arbeidsflyter for offentlige anskaffelser.
+- Ingen arbeidsflyter for lov om offentlige anskaffelser.
 
 ## Krav
 
-- Nextcloud 32–35
-- PHP 8.2–8.5
+- Nextcloud 32 til 35
+- PHP 8.2 til 8.5
 - MySQL eller PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="sv"><![CDATA[
 # Följ varje avtal och varje uppsägningsdatum i ett register
 
-Bevara varje avtal i ett register med uppsägningstider och ankare (månadsslut, kvartalsslut, årsskifte, avtalslut, när som helst), automatiska förlängningar, revisionshistorik, länkade Nextcloud-filer, kostnadsposter med årliga sammanställningar, CSV/PDF-export och ett ICS-flöde rakt in i er kalender.
+Förvara varje avtal i ett register med uppsägningstider och ankare (månadsslut, kvartalsslut, årsskifte, avtalslut, när som helst), automatiska förlängningar, revisionshistorik, länkade Nextcloud-filer, kostnadsposter med årliga sammanställningar, CSV/PDF-export och ett ICS-flöde rakt in i din kalender.
 
-Beräkna nästa uppsägningsdatum för varje avtal med en deterministisk deadline-motor, så att automatiska förlängningar slutar överraska er.
+Beräkna nästa uppsägningsdatum för varje avtal med en deterministisk fristmotor, så automatiska förlängningar slutar överraska dig.
 
 ## Höjdpunkter
 
-- **Beräkna frister utifrån avtalet**: beräkna nästa uppsägningsdatum från uppsägningstid och ankare, inte ur minnet
-- **Följ automatiska förlängningar**: vet vad som rullar vidare och när det senast ändrades
-- **Sammanställ avtalens kostnader**: summera kostnadsposter årligen per avtal
-- **Bifoga dokument**: länka avtalsfilen i Nextcloud Files
-- **Synkronisera frister till er kalender**: tillhandahåll ett ICS-flöde med varje deadline; exportera som CSV/PDF
+- **Beräkna frister utifrån avtalet.** Beräkna nästa uppsägningsdatum från uppsägningstid och ankare, inte ur minnet.
+- **Följ automatiska förlängningar.** Vet vad som rullar vidare och när det senast ändrades.
+- **Sammanställ avtalens kostnader.** Summera kostnadsposter årligen per avtal.
+- **Bifoga dokument.** Länka avtalsfilen i Nextcloud Files.
+- **Synkronisera frister till din kalender.** Tillhandahåll ett ICS-flöde med varje frist. Exportera som CSV/PDF.
 
 ## Tydliga gränser
 
@@ -263,27 +263,27 @@ Beräkna nästa uppsägningsdatum för varje avtal med en deterministisk deadlin
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL eller PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="pl"><![CDATA[
 # Śledzenie każdej umowy i daty wypowiedzenia w jednym rejestrze
 
-Proszę przechowywać każdą umowę w jednym rejestrze z okresami wypowiedzenia i kotwicami (koniec miesiąca, koniec kwartału, koniec roku, koniec umowy, w każdej chwili), automatycznymi odnowieniami, historią zmian, powiązanymi plikami Nextcloud, pozycjami kosztowymi z rocznymi sumami, eksportem CSV/PDF oraz kanałem ICS bezpośrednio w Państwa kalendarzu.
+Każda umowa znajduje się w jednym rejestrze z okresami wypowiedzenia i kotwicami (koniec miesiąca, koniec kwartału, koniec roku, koniec umowy, w każdej chwili), automatycznymi odnowieniami, historią zmian, powiązanymi plikami Nextcloud, pozycjami kosztowymi z rocznymi sumami, eksportem CSV i PDF oraz kanałem ICS bezpośrednio w kalendarzu.
 
-Proszę obliczać następną datę wypowiedzenia dla każdej umowy za pomocą deterministycznego silnika terminów, aby automatyczne odnowienia przestawały Państwa zaskakiwać.
+Następna data wypowiedzenia każdej umowy jest obliczana deterministycznym silnikiem terminów, więc automatyczne odnowienia przestają zaskakiwać.
 
 ## Najważniejsze funkcje
 
-- **Obliczanie terminów z umowy**: obliczanie następnej daty wypowiedzenia na podstawie okresu wypowiedzenia i kotwicy, nie z pamięci
-- **Śledzenie automatycznych odnowień**: wiedza o tym, co się przedłuża i kiedy ostatnio się zmieniło
+- **Obliczanie terminów z umowy**: następna data wypowiedzenia wynika z okresu wypowiedzenia i kotwicy, nie z pamięci
+- **Śledzenie automatycznych odnowień**: wiadomo, co się przedłuża i kiedy ostatnio się zmieniło
 - **Sumowanie kosztów umów**: roczne sumy pozycji kosztowych dla każdej umowy
-- **Dołączanie dokumentów**: powiązanie pliku umowy w Nextcloud Files
-- **Synchronizowanie terminów z Państwa kalendarzem**: udostępnianie kanału ICS wszystkich terminów; eksport jako CSV/PDF
+- **Dołączanie dokumentów**: plik umowy jest powiązany w Plikach Nextcloud
+- **Synchronizowanie terminów z kalendarzem**: kanał ICS wszystkich terminów, eksport jako CSV i PDF
 
 ## Jasne ograniczenia
 
-- Nie jest to podpis elektroniczny, redagowanie ani zarządzanie klauzulami.
-- Nie jest to obsługa zamówień ani fakturowanie.
-- Nie są to procesy prawa zamówień publicznych.
+- To nie jest podpis elektroniczny, redagowanie ani zarządzanie klauzulami.
+- To nie jest obsługa zamówień ani fakturowanie.
+- To nie są procesy prawa zamówień publicznych.
 
 ## Wymagania
 
@@ -292,138 +292,138 @@ Proszę obliczać następną datę wypowiedzenia dla każdej umowy za pomocą de
 - MySQL lub PostgreSQL
 	]]></description>
 	<description lang="it"><![CDATA[
-# Tracci ogni contratto e ogni data di disdetta in un unico registro
+# Ogni contratto e ogni data di disdetta in un unico registro
 
-Conservi ogni contratto in un unico registro con periodi di preavviso e ancore (fine mese, fine trimestre, fine anno, fine contratto, in qualsiasi momento), rinnovi automatici, cronologia delle revisioni, file Nextcloud collegati, voci di costo con totali annuali, export CSV/PDF e un feed ICS direttamente nel Suo calendario.
+Conservi ogni contratto in un unico registro con periodi di preavviso e ancore (fine mese, fine trimestre, fine anno, fine contratto, in qualsiasi momento), rinnovi automatici, cronologia delle revisioni, file Nextcloud collegati, voci di costo con totali annuali, export CSV e PDF e un feed ICS nel Suo calendario.
 
-Calcoli la prossima data di disdetta per ogni contratto con un motore di scadenze deterministico, così i rinnovi automatici smettono di sorprenderLa.
+Il motore deterministico delle scadenze calcola la prossima data utile di disdetta per ogni contratto. I rinnovi automatici smettono così di sorprendere.
 
 ## In evidenza
 
-- **Calcoli le scadenze a partire dal contratto**: calcoli la prossima data di disdetta dal periodo di preavviso e dall’ancora, non a memoria
-- **Tracci i rinnovi automatici**: sappia che cosa si rinnova e quando è cambiato l’ultima volta
-- **Sommi i costi dei contratti**: totalizzi le voci di costo annualmente per contratto
-- **Alleghi i documenti**: colleghi il file del contratto in Nextcloud Files
-- **Sincronizzi le scadenze con il Suo calendario**: fornisca un feed ICS di ogni scadenza; esporti in CSV/PDF
+- **Scadenze calcolate dal contratto**: la prossima data di disdetta deriva da periodo di preavviso e ancora, non dalla memoria
+- **Rinnovi automatici tracciati**: è chiaro che cosa si rinnova e quando è cambiato l'ultima volta
+- **Costi dei contratti totalizzati**: le voci di costo si sommano annualmente per contratto
+- **Documenti allegati**: il file del contratto resta collegato in Nextcloud Files
+- **Scadenze nel calendario**: un feed ICS contiene ogni scadenza, con export CSV e PDF
 
 ## Limiti chiari
 
 - Non è firma elettronica, redazione né gestione delle clausole.
 - Non è approvvigionamento né fatturazione.
-- Non sono flussi di appalti pubblici.
+- Non copre i flussi degli appalti pubblici.
 
 ## Requisiti
 
-- Nextcloud 32–35
-- PHP 8.2–8.5
+- Nextcloud 32-35
+- PHP 8.2-8.5
 - MySQL o PostgreSQL
 	]]></description>
 	<description lang="nl"><![CDATA[
-# Houd elk contract en elke opzegdatum bij in één register
+# Elk contract en elke opzegdatum volgen in één register
 
-Bewaar elk contract in één register met opzegtermijnen en ankers (maandeinde, kwartaaleinde, jaareinde, contracteinde, altijd), automatische verlengingen, revisiegeschiedenis, gekoppelde Nextcloud-bestanden, kostenposten met jaarlijkse totalen, CSV/PDF-export en een ICS-feed rechtstreeks in uw agenda.
+Houd elk contract bij in één register met opzegtermijnen en ankers (maandeinde, kwartaaleinde, jaareinde, contracteinde, altijd), automatische verlengingen, revisiegeschiedenis, gekoppelde Nextcloud-bestanden, kostenboekingen met jaarlijkse totalen, export als CSV/PDF en een ICS-feed rechtstreeks naar je agenda.
 
-Bereken de volgende opzegdatum voor elk contract met een deterministische termijnengine, zodat automatische verlengingen u niet meer verrassen.
+Bereken de volgende opzegdatum voor elk contract met een deterministische deadline-engine, zodat automatische verlengingen je niet meer verrassen.
 
 ## Hoogtepunten
 
-- **Bereken termijnen uit het contract**: bereken de volgende opzegdatum uit opzegtermijn en anker, niet uit uw geheugen
-- **Houd automatische verlengingen bij**: weet wat doorrolt en wanneer het voor het laatst is gewijzigd
-- **Tel contractkosten op**: tel kostenposten per contract jaarlijks op
-- **Koppel documenten**: koppel het contractbestand in Nextcloud Files
-- **Synchroniseer termijnen met uw agenda**: bied een ICS-feed van elke termijn aan; exporteer als CSV/PDF
+- **Deadlines berekenen uit het contract**: bereken de volgende opzegdatum uit opzegtermijn en anker, niet uit je geheugen
+- **Automatische verlengingen volgen**: weet wat er wordt verlengd en wanneer dat het laatst is veranderd
+- **Contractkosten optellen**: totale kostenboekingen per jaar per contract
+- **Documenten bijvoegen**: koppel het contractbestand in Nextcloud Bestanden
+- **Deadlines naar je agenda synchroniseren**: bied een ICS-feed aan van elke deadline; exporteer als CSV/PDF
 
 ## Duidelijke grenzen
 
-- Deze app biedt geen e-handtekening, geen contractopstelling en geen clausulebeheer.
-- Deze app biedt geen inkoop of facturatie.
-- Deze app ondersteunt geen workflows voor aanbestedingsrecht.
+- Geen elektronische handtekeningen, geen opstellen van contracten en geen clausulebeheer.
+- Geen inkoop en geen facturering.
+- Geen workflows voor aanbestedingsrecht.
 
 ## Vereisten
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL of PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="da"><![CDATA[
-# Hold styr på hver kontrakt og hver opsigelsesdato i ét register
+# Gå aldrig glip af en opsigelsesfrist igen
 
-Saml hver kontrakt i ét register med opsigelsesvarsler og ankre (månedsslut, kvartalsslut, årsslut, kontraktsslut, når som helst), automatiske fornyelser, revisionshistorik, linkede Nextcloud-filer, omkostningsposter med årlige summer, CSV/PDF-eksport og et ICS-feed direkte ind i Jeres kalender.
+Alle kontrakter står i ét register. Dertil hører opsigelsesfrister med ankre (månedens slutning, kvartalets slutning, årets slutning, kontraktens slutning, når som helst), automatiske forlængelser, ændringshistorik, tilknyttede Nextcloud filer, omkostningsposter med årstotaler, CSV og PDF eksport samt et ICS feed direkte i din kalender.
 
-Beregn den næste opsigelsesdato for hver kontrakt med en deterministisk fristmotor, så automatiske fornyelser ikke længere overrasker.
+En deterministisk fristmotor beregner den næste opsigelsestermin for hver kontrakt. Automatiske forlængelser overrasker dig så ikke mere.
 
 ## Højdepunkter
 
-- **Beregn frister ud fra kontrakten**: beregn den næste opsigelsesdato ud fra opsigelsesvarsel og anker, ikke ud fra hukommelsen
-- **Følg de automatiske fornyelser**: se, hvad der ruller videre, og hvornår indholdet sidst ændrede sig
-- **Saml kontraktomkostninger**: summer omkostningsposter årligt pr. kontrakt
-- **Vedhæft dokumenter**: link kontraktfilen i Nextcloud Files
-- **Synkronisér frister med Jeres kalender**: lever et ICS-feed med alle frister; eksportér som CSV/PDF
+- **Beregn frister ud fra kontrakten.** Den næste opsigelsestermin følger af fristen og ankeret, ikke af hukommelsen.
+- **Hold øje med automatiske forlængelser.** Du ser, hvad der forlænges, og hvornår noget sidst ændrede sig.
+- **Sum omkostninger pr. kontrakt op.** Omkostningsposter med årstotaler pr. kontrakt.
+- **Tilknyt dokumenter direkte.** Indsæt kontraktfilen fra Nextcloud Filer.
+- **Frister i din egen kalender.** ICS feed med alle frister plus CSV og PDF eksport.
 
 ## Klare grænser
 
-- Ikke e-signatur, udarbejdelse eller klausulstyring.
-- Ikke indkøb eller fakturering.
-- Ikke arbejdsgange for offentlige udbud.
+- Ingen e-signatur, ingen kladde og ingen klausulstyring.
+- Ingen indkøb og ingen fakturering.
+- Ingen processer for offentlig udbudsret.
 
-## Krav
+## Forudsætninger
 
-- Nextcloud 32–35
-- PHP 8.2–8.5
+- Nextcloud 32 til 35
+- PHP 8.2 til 8.5
 - MySQL eller PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="es"><![CDATA[
 # Controle cada contrato y cada fecha límite de cancelación en un único registro
 
-Conserve cada contrato en un único registro con plazos de preaviso y anclas (fin de mes, fin de trimestre, fin de año, fin de contrato, en cualquier momento), renovaciones automáticas, historial de revisiones, archivos de Nextcloud vinculados, entradas de costes con totales anuales, exportación CSV/PDF y un feed ICS directo a su calendario.
+Guarde cada contrato en un único registro con plazos de aviso y anclas (fin de mes, fin de trimestre, fin de año, fin de contrato y en cualquier momento), renovaciones automáticas, historial de revisiones, archivos vinculados de Nextcloud, asientos de costes con totales anuales, exportación CSV y PDF y una fuente ICS directa a su calendario.
 
-Calcule la próxima fecha límite de cancelación de cada contrato con un motor determinista de plazos, para que las renovaciones automáticas dejen de sorprenderle.
+Calcule la próxima fecha límite de cancelación de cada contrato con un motor determinista de plazos, así que las renovaciones automáticas dejan de sorprenderle.
 
-## Aspectos destacados
+## Destacados
 
-- **Calcule los plazos desde el contrato**: calcule la próxima fecha límite de cancelación desde el plazo de preaviso y el ancla, no de memoria
-- **Controle las renovaciones automáticas**: sepa qué se renueva automáticamente y cuándo cambió por última vez
-- **Sume los costes de los contratos**: totalice las entradas de costes anualmente por contrato
-- **Adjunte documentos**: vincule el archivo del contrato en Nextcloud Files
-- **Sincronice los plazos con su calendario**: ofrezca un feed ICS de cada plazo; exporte como CSV/PDF
+- **Calcule plazos desde el contrato**: calcule la próxima fecha límite de cancelación desde el plazo de aviso y el ancla, no de memoria
+- **Siga las renovaciones automáticas**: sepa qué se renueva y cuándo cambió por última vez
+- **Totalice los costes de contratos**: sume los asientos de costes por año y contrato
+- **Adjunte documentos**: vincule el archivo del contrato en Archivos de Nextcloud
+- **Sincronice plazos con su calendario**: facilite una fuente ICS de cada plazo y exporte a CSV o PDF
 
 ## Límites claros
 
 - No es firma electrónica, redacción ni gestión de cláusulas.
 - No es compras ni facturación.
-- No es flujos de contratación pública.
+- No son flujos de contratación pública.
 
 ## Requisitos
 
-- Nextcloud 32–35
-- PHP 8.2–8.5
+- Nextcloud 32 a 35
+- PHP 8.2 a 8.5
 - MySQL o PostgreSQL
 	]]></description>
 	<description lang="fr"><![CDATA[
-# Suivez chaque contrat et chaque date limite de résiliation dans un seul registre.
+# Suivez chaque contrat et chaque date limite de résiliation dans un seul registre
 
-Conservez chaque contrat dans un seul registre avec des préavis et des ancres (fin de mois, fin de trimestre, fin d’année, fin de contrat, à tout moment), des renouvellements automatiques, un historique des révisions, des fichiers Nextcloud liés, des entrées de coûts avec totaux annuels, un export CSV/PDF et un flux ICS directement dans votre calendrier.
+Gardez chaque contrat dans un seul registre, avec préavis et dates d’ancrage (fin de mois, fin de trimestre, fin d’année, fin de contrat, à tout moment), renouvellements automatiques, historique des révisions, fichiers Nextcloud liés, écritures de coûts avec totaux annuels, export CSV/PDF et flux ICS directement dans votre calendrier.
 
-Calculez la prochaine date limite de résiliation pour chaque contrat avec un moteur d’échéances déterministe, afin que les renouvellements automatiques ne vous surprennent plus.
+Calculez la prochaine date limite de résiliation de chaque contrat avec un moteur d’échéances déterministe, pour que les renouvellements automatiques ne vous surprennent plus.
 
 ## Points forts
 
-- **Calculez les échéances à partir du contrat** : calculez la prochaine date limite de résiliation à partir du préavis et de l’ancre, pas de mémoire
-- **Suivez les renouvellements automatiques** : sachez ce qui se reconduit et quand cela a changé pour la dernière fois
-- **Totalisez les coûts des contrats** : totalisez les entrées de coûts chaque année par contrat
-- **Joignez des documents** : liez le fichier du contrat dans Nextcloud Files
-- **Synchronisez les échéances avec votre calendrier** : fournissez un flux ICS de chaque échéance ; exportez en CSV/PDF
+- **Calculez les échéances depuis le contrat** : prochaine date limite calculée depuis préavis et ancrage, pas de mémoire.
+- **Suivez les renouvellements automatiques** : sachez ce qui se reconduit et quand cela a changé pour la dernière fois.
+- **Totalisez les coûts des contrats** : écritures de coûts totalisées chaque année par contrat.
+- **Joignez des documents** : liez le fichier du contrat dans Nextcloud Files.
+- **Synchronisez les échéances avec votre calendrier** : fournissez un flux ICS de chaque échéance ; exportez en CSV/PDF.
 
 ## Limites claires
 
 - Pas de signature électronique, de rédaction ni de gestion de clauses.
 - Pas d’achats ni de facturation.
-- Pas de flux de travail de droit des marchés publics.
+- Pas de flux de droit des marchés publics.
 
 ## Prérequis
 
-- Nextcloud 32–35
-- PHP 8.2–8.5
+- Nextcloud 32 à 35
+- PHP 8.2 à 8.5
 - MySQL ou PostgreSQL
 	]]></description>
 
