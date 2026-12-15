@@ -65,6 +65,8 @@
 		"Cents": "Centavos",
 		"Choose a CSV file first.": "Escolha primeiro um ficheiro CSV.",
 		"Choose a passphrase of at least 12 characters.": "Escolha uma frase-passe com pelo menos 12 caracteres.",
+		"Click to choose a CSV file": "Clique para escolher um ficheiro CSV",
+		"Click to choose a transfer file": "Clique para escolher um ficheiro de transferência",
 		"Close navigation menu": "Fechar menu de navegação",
 		"Coming up — next 90 days": "Próximos — 90 dias seguintes",
 		"Commissioned features": "Funcionalidades sob encomenda",
@@ -411,6 +413,8 @@
 		"once": "uma vez",
 		"one-time": "único",
 		"open-ended": "prazo indeterminado",
+		"or drag and drop here": "ou arraste e largue aqui",
+		"or drag and drop the .nctransfer file here": "ou arraste e largue o ficheiro .nctransfer aqui",
 		"quarterly": "trimestral",
 		"removed from the list": "removido da lista",
 		"set it on this instance": "defini-lo nesta instância",
@@ -532,5 +536,5 @@
 		"Party does not exist": "A parte contratual não existe",
 		"Party is archived": "A parte contratual está arquivada"
 	},
-	"pluralForm": "nplurals=2; plural=(n > 1);"
+	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

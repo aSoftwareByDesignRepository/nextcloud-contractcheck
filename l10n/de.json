@@ -65,6 +65,8 @@
 		"Cents": "Cent",
 		"Choose a CSV file first.": "Bitte zuerst eine CSV-Datei wählen.",
 		"Choose a passphrase of at least 12 characters.": "Eine Passphrase mit mindestens 12 Zeichen wählen.",
+		"Click to choose a CSV file": "Klicken Sie, um eine CSV-Datei auszuwählen",
+		"Click to choose a transfer file": "Klicken Sie, um eine Transferdatei auszuwählen",
 		"Close navigation menu": "Navigationsmenü schließen",
 		"Coming up — next 90 days": "Demnächst — nächste 90 Tage",
 		"Commissioned features": "Auftragsentwicklung",
@@ -411,6 +413,8 @@
 		"once": "einmalig",
 		"one-time": "einmalig",
 		"open-ended": "unbefristet",
+		"or drag and drop here": "oder hierher ziehen",
+		"or drag and drop the .nctransfer file here": "oder ziehen Sie die .nctransfer-Datei hierher",
 		"quarterly": "quartalsweise",
 		"removed from the list": "aus der Liste entfernt",
 		"set it on this instance": "auf dieser Instanz setzen",
@@ -531,5 +535,6 @@
 		"Generated %s": "Generiert %s",
 		"Party does not exist": "Vertragspartner existiert nicht",
 		"Party is archived": "Vertragspartner ist archiviert"
-	}
+	},
+	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

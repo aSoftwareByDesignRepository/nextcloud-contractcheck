@@ -65,6 +65,8 @@
 		"Cents": "Cents",
 		"Choose a CSV file first.": "Choose a CSV file first.",
 		"Choose a passphrase of at least 12 characters.": "Choose a passphrase of at least 12 characters.",
+		"Click to choose a CSV file": "Click to choose a CSV file",
+		"Click to choose a transfer file": "Click to choose a transfer file",
 		"Close navigation menu": "Close navigation menu",
 		"Coming up — next 90 days": "Coming up — next 90 days",
 		"Commissioned features": "Commissioned features",
@@ -411,6 +413,8 @@
 		"once": "once",
 		"one-time": "one-time",
 		"open-ended": "open-ended",
+		"or drag and drop here": "or drag and drop here",
+		"or drag and drop the .nctransfer file here": "or drag and drop the .nctransfer file here",
 		"quarterly": "quarterly",
 		"removed from the list": "removed from the list",
 		"set it on this instance": "set it on this instance",
@@ -531,5 +535,6 @@
 		"Generated %s": "Generated %s",
 		"Party does not exist": "Party does not exist",
 		"Party is archived": "Party is archived"
-	}
+	},
+	"pluralForm": "nplurals=2; plural=(n != 1);"
 }
