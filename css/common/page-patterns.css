@@ -506,7 +506,6 @@
 	#app-content.cc-app .cc-table-wrap .table:not(.cc-table--matrix),
 	#app-content.cc-app .cc-table-wrap .grid-table:not(.cc-table--matrix) {
 		width: 100%;
-		min-width: max-content;
 	}
 }
 
