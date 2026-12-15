@@ -59,9 +59,21 @@ export async function saveSettings(page, patch) {
  */
 export async function archiveContract(page, id) {
 	if (!id) return
-	const cur = await apiGet(page, `/api/contracts/${id}`).catch(() => null)
+	let cur = await apiGet(page, `/api/contracts/${id}`).catch(() => null)
 	if (!cur || cur.status === 'archived') return
-	await apiCall(page, 'POST', `/api/contracts/${id}/transition`, {
+	if (cur.status === 'active') {
+		const terminated = await apiCall(page, 'POST', `/api/contracts/${id}/transition`, {
+			action: 'terminate', revision: cur.revision,
+		})
+		if (!terminated.json?.success) {
+			throw new Error(`terminate contract ${id} → ${terminated.status} ${JSON.stringify(terminated.json)}`)
+		}
+		cur = await apiGet(page, `/api/contracts/${id}`)
+	}
+	const archived = await apiCall(page, 'POST', `/api/contracts/${id}/transition`, {
 		action: 'archive', revision: cur.revision,
 	})
+	if (!archived.json?.success) {
+		throw new Error(`archive contract ${id} → ${archived.status} ${JSON.stringify(archived.json)}`)
+	}
 }
