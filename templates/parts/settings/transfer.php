@@ -13,6 +13,7 @@
 $isSystemAdmin = !empty($_['isSystemAdmin']);
 $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastReceipt'] : null;
 ?>
+<div class="cc-page-stack">
 <section class="cc-card cc-section" aria-labelledby="cc-xfer-export-h" id="cc-transfer-export-card">
 	<header class="cc-section__header">
 		<div>
@@ -120,6 +121,7 @@ $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastRec
 		<div id="cc-transfer-import-status" class="cc-form-row__hint" role="status" aria-live="polite"></div>
 	</form>
 </section>
+</div>
 
 <dialog id="cc-transfer-report" class="cc-dialog cc-transfer-report" aria-labelledby="cc-transfer-report-h">
 	<div class="cc-dialog__body">
