@@ -1,9 +1,28 @@
 // @ts-check
 import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const composeDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
+
+/** DB password: env override, nextcloud/.env dev value, or CI default. */
+function dbPassword() {
+	if (process.env.NCDEV_MYSQL_PASSWORD) return process.env.NCDEV_MYSQL_PASSWORD
+	for (const envFile of [resolve(composeDir, '.env'), resolve(composeDir, '..', '.env')]) {
+		if (!existsSync(envFile)) continue
+		for (const line of readFileSync(envFile, 'utf8').split('\n')) {
+			const trimmed = line.trim()
+			if (!trimmed || trimmed.startsWith('#')) continue
+			const eq = trimmed.indexOf('=')
+			if (eq <= 0) continue
+			if (trimmed.slice(0, eq).trim() === 'NCDEV_MYSQL_PASSWORD') {
+				return trimmed.slice(eq + 1).trim().replace(/^["']|["']$/g, '')
+			}
+		}
+	}
+	return 'nextcloud_password'
+}
 
 /**
  * Stack helpers for the mariadb dev stack (:8081) — `php occ` and SQL against
@@ -22,7 +41,7 @@ export function occ(args, env = {}) {
 /** Run SQL against the stack database. Returns trimmed stdout. */
 export function queryDb(sql) {
 	return execFileSync('docker', ['compose', 'exec', '-T', 'mariadb',
-		'mariadb', '-N', '-unextcloud', '-pnextcloud_password', 'nextcloud', '-e', sql], {
+		'mariadb', '-N', '-unextcloud', `-p${dbPassword()}`, 'nextcloud', '-e', sql], {
 		cwd: composeDir, stdio: 'pipe', timeout: 30000, encoding: 'utf8',
 	}).trim()
 }

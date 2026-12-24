@@ -77,6 +77,9 @@
 	 * below the 44px touch floor. --cc-touch is an absolute guarantee. */
 	min-height: var(--cc-touch, 44px);
 	min-width: var(--cc-touch, 44px);
+	/* NC core adds 3px margin on native buttons; reset so flex button rows
+	   align button and anchor siblings at the same 44px box. */
+	margin: 0;
 	padding: 0.625rem 1.15rem;
 	box-sizing: border-box;
 	border-radius: var(--cc-radius-md, 12px);
@@ -187,6 +190,7 @@
 #content.app-contractcheck #app-content a.button {
 	border-radius: var(--cc-radius-md, 12px);
 	min-height: var(--cc-touch, 44px);
+	margin: 0;
 	padding: 0.625rem 1.15rem;
 	font-weight: 600;
 }
@@ -300,6 +304,23 @@
 	white-space: nowrap !important;
 	inset-inline-start: 0 !important;
 	inset-block-start: 0 !important;
+}
+
+/* Clipped file inputs behind shared upload dropzones (common/file-drop).
+   Kept in the globally loaded shell layer: the import page loads file-drop.css
+   without the transfer pack stylesheet that also defines this utility. */
+.cc-visually-hidden {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	min-width: 0 !important;
+	min-height: 0 !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip-path: inset(50%) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
 }
 
 /* ── App shell ─────────────────────────────────────────────── */
@@ -754,6 +775,14 @@
 }
 #app-content.cc-app .cc-card + .cc-card {
 	margin-top: var(--cc-space-5);
+}
+/* Page stacks own their spacing with flex row-gap (page-patterns.css); the
+   card/section sibling margin above outranked the generic stack reset and
+   doubled the gap before the next card. */
+#content.app-contractcheck #app-content .cc-page-stack > .cc-card,
+#content.app-contractcheck #app-content .cc-page-stack > .cc-section,
+#content.app-contractcheck #app-content .cc-page-stack > .cc-filter-panel {
+	margin-top: 0;
 }
 #app-content.cc-app .compliance-dashboard__status .cc-callout {
 	margin-bottom: 0;

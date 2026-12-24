@@ -21,6 +21,7 @@
 	<summary lang="ru">Управляйте договорами в одном реестре со сроками расторжения, напоминаниями, документами и годовыми затратами</summary>
 	<summary lang="zh-hans">在一个台账中跟踪合同和解约期限，并获得提醒、关联文件和年度成本汇总</summary>
 	<summary lang="zh-hant">在一個登記冊中追蹤合約與取消期限，包含提醒、文件與年度費用彙總。</summary>
+	<summary lang="pt-br">Acompanhe contratos e prazos de rescisão em um único registro, com lembretes, documentos e custos anuais consolidados</summary>
 	<description><![CDATA[
 # Track every contract and cancel-by date in one register
 
@@ -426,6 +427,7 @@ Calculez la prochaine date limite de résiliation de chaque contrat avec un mote
 - PHP 8.2 à 8.5
 - MySQL ou PostgreSQL
 	]]></description>
+	<description lang="pt-br"><![CDATA[O ContractCheck mantém todos os contratos em um único registro: partes, vigência, prazo de aviso, data de renovação e documentos. Ele calcula o último dia para rescindir, lembra os responsáveis antes do fim da janela e consolida os custos por ano, categoria e centro de custo. O acesso segue os perfis de cada pessoa, então contratos confidenciais ficam apenas com quem precisa deles. Licença: AGPL-3.0-or-later.]]></description>
 
 	<version>1.0.6</version>
 	<licence>agpl</licence>
@@ -443,45 +445,39 @@ Calculez la prochaine date limite de résiliation de chaque contrat avec un mote
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-contractcheck/refs/heads/main/screenshots/appstore/05.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-contractcheck/refs/heads/main/screenshots/appstore/06.png</screenshot>
 	<dependencies>
-		<nextcloud min-version="32" max-version="35"/>
 		<php min-version="8.2" max-version="8.5"/>
 		<database>pgsql</database>
 		<database>mysql</database>
-	</dependencies>
+	<nextcloud min-version="32" max-version="35"/>
+		</dependencies>
 	<background-jobs>
 		<job>OCA\ContractCheck\BackgroundJob\DeadlineScanJob</job>
 	</background-jobs>
+	<repair-steps>
+		<pre-migration>
+			<step>OCA\ContractCheck\Repair\VerifyDeployedTree</step>
+			<step>OCA\ContractCheck\Repair\BackupBeforeUpdate</step>
+		</pre-migration>
+		<post-migration>
+			<step>OCA\ContractCheck\Repair\EnsureContractCheckSchema</step>
+		</post-migration>
+		<install>
+			<step>OCA\ContractCheck\Repair\EnsureContractCheckSchema</step>
+		</install>
+		<uninstall>
+			<step>OCA\ContractCheck\Repair\UninstallDropTables</step>
+		</uninstall>
+	</repair-steps>
 	<commands>
 		<command>OCA\ContractCheck\Command\UpgradeBackupCommand</command>
 		<command>OCA\ContractCheck\Command\ConfigExportCommand</command>
 		<command>OCA\ContractCheck\Command\ConfigImportCommand</command>
 		<command>OCA\ContractCheck\Command\ConfigReconcileCommand</command>
 	</commands>
-	<repair-steps>
-		<pre-migration>
-			<step>OCA\ContractCheck\Repair\VerifyDeployedTree</step>
-			<step>OCA\ContractCheck\Repair\BackupBeforeUpdate</step>
-		</pre-migration>
-		<install>
-			<step>OCA\ContractCheck\Repair\EnsureContractCheckSchema</step>
-		</install>
-		<post-migration>
-			<step>OCA\ContractCheck\Repair\EnsureContractCheckSchema</step>
-		</post-migration>
-		<uninstall>
-			<step>OCA\ContractCheck\Repair\UninstallDropTables</step>
-		</uninstall>
-	</repair-steps>
 	<!-- No <navigation> here: the menu entry is registered conditionally via
 	     NavGate — a static entry would advertise the app to users the
 	     access gate denies. -->
 	<dashboard>
 		<widget>OCA\ContractCheck\Dashboard\DeadlineWidget</widget>
 	</dashboard>
-	<release>
-		<databases>
-			<database>mysql</database>
-			<database>pgsql</database>
-		</databases>
-	</release>
-</info>
+	</info>
