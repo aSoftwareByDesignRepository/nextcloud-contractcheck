@@ -1,0 +1,43 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Return type \(array\<string, array\{class\: string, strategy\: string, natural_key\: list\<string\>, pk\: list\<string\>, fk\: array\<string, string\>, fk_late\: array\<string, string\>, uid_ref\: list\<string\>, gid_ref\: list\<string\>, \.\.\.\}\>\) of method OCA\\ContractCheck\\ConfigTransfer\\TransferManifest\:\:tables\(\) should be compatible with return type \(array\<string, array\{class\: string, strategy\: string, natural_key\: list\<string\>, pk\: list\<string\>, fk\: array\<string, string\>, fk_late\: array\<string, string\>, uid_ref\: list\<string\>, gid_ref\: list\<string\>, \.\.\.\}\>\) of method OCA\\ContractCheck\\ConfigTransfer\\AbstractTransferManifest\:\:tables\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: lib/ConfigTransfer/TransferManifest.php
+
+		-
+			message: '#^Method OCA\\ContractCheck\\ConfigTransfer\\TransferService\:\:planRow\(\) has parameter \$bundleTables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Property OCA\\ContractCheck\\ConfigTransfer\\TransferService\:\:\$nullableColumnCache type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Method OCA\\ContractCheck\\Controller\\ApiController\:\:localizeImportResult\(\) has parameter \$result with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Method OCA\\ContractCheck\\Controller\\ApiController\:\:localizeImportResult\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Match arm comparison between 10000 and 10000 is always true\.$#'
+			identifier: match.alwaysTrue
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Parameter \#1 \$pageContents of static method OCA\\ContractCheck\\Service\\SimplePdfBuilder\:\:assemble\(\) expects list\<string\>, non\-empty\-array\<int\<0, max\>, string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
