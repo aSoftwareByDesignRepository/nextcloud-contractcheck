@@ -149,6 +149,19 @@ class Application extends App implements IBootstrap
 			);
 		});
 
+		$context->registerService(\OCA\ContractCheck\Service\InstanceBrandService::class, function ($c): \OCA\ContractCheck\Service\InstanceBrandService {
+			return new \OCA\ContractCheck\Service\InstanceBrandService($c->get(\OCP\IConfig::class));
+		});
+		$context->registerService(AccessMiddleware::class, function ($c): AccessMiddleware {
+			return new AccessMiddleware(
+				$c->get(AccessService::class),
+				$c->get(\OCP\IUserSession::class),
+				$c->get(\OCP\IRequest::class),
+				$c->get(\OCP\IL10N::class),
+				$c->get(\OCP\IURLGenerator::class),
+				$c->get(\OCA\ContractCheck\Service\InstanceBrandService::class),
+			);
+		});
 		$context->registerMiddleware(AccessMiddleware::class);
 		$context->registerNotifierService(Notifier::class);
 		$context->registerDashboardWidget(DeadlineWidget::class);

@@ -1,5 +1,5 @@
 OC.L10N.register(
-	"contractcheck",
+	"ctc-wt",
 	{
 	"(no cost center)" : "(no cost center)",
 	"(opens in a new tab)" : "(opens in a new tab)",
@@ -39,7 +39,7 @@ OC.L10N.register(
 	"At least 12 characters. Without this passphrase the file cannot be restored — store it safely." : "At least 12 characters. Without this passphrase the file cannot be restored — store it safely.",
 	"Audit history" : "Audit history",
 	"Auto-renewing" : "Auto-renewing",
-	"Back to Nextcloud" : "Back to Nextcloud",
+	"Back to %s" : "Back to %s",
 	"Basics" : "Basics",
 	"Breadcrumb" : "Breadcrumb",
 	"Bring in contracts from a CSV file." : "Bring in contracts from a CSV file.",

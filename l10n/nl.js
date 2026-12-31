@@ -1,5 +1,5 @@
 OC.L10N.register(
-	"contractcheck",
+	"ctc-wt",
 	{
 	"(no cost center)" : "(geen kostenplaats)",
 	"(opens in a new tab)" : "(opent in een nieuw tabblad)",
@@ -39,7 +39,7 @@ OC.L10N.register(
 	"At least 12 characters. Without this passphrase the file cannot be restored — store it safely." : "Minstens 12 tekens. Zonder deze wachtwoordzin kan het bestand niet worden hersteld — bewaar het veilig.",
 	"Audit history" : "Wijzigingsgeschiedenis",
 	"Auto-renewing" : "Stilzwijgende verlenging",
-	"Back to Nextcloud" : "Terug naar Nextcloud",
+	"Back to %s" : "Terug naar Nextcloud",
 	"Basics" : "Basisgegevens",
 	"Breadcrumb" : "Kruimelpad",
 	"Bring in contracts from a CSV file." : "Importeer contracten uit een CSV-bestand.",

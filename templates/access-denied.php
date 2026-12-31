@@ -6,6 +6,8 @@
  * @var \OCP\IL10N $l
  */
 $homeUrl = (string)($_['homeUrl'] ?? '/');
+$instanceName = trim((string)($_['instanceName'] ?? '')) !== '' ? (string)$_['instanceName'] : 'Nextcloud';
+$homeLabel = (string)($_['homeLabel'] ?? $l->t('Back to %s', [$instanceName]));
 $message = (string)($_['message'] ?? $l->t('You do not have access to ContractCheck. Your account is not in a group allowed to use this app.'));
 $hint = (string)($_['hint'] ?? $l->t('Ask a ContractCheck manager or Nextcloud administrator to add you to an allowed group.'));
 $clientHints = $_['clientHints'] ?? ['locale' => 'en-US', 'htmlLang' => 'en-US', 'timezone' => 'UTC'];
@@ -32,7 +34,7 @@ $htmlLang = (string)($clientHints['htmlLang'] ?? 'en-US');
 			<section class="cc-callout cc-callout--warning" role="alert">
 				<p><?php p($message); ?></p>
 				<p><?php p($hint); ?></p>
-				<p><a class="cc-btn cc-btn--primary" href="<?php p($homeUrl); ?>"><?php p($l->t('Back to Nextcloud')); ?></a></p>
+				<p><a class="cc-btn cc-btn--primary" href="<?php p($homeUrl); ?>"><?php p($homeLabel); ?></a></p>
 			</section>
 		</main>
 	</div>
