@@ -11,6 +11,7 @@ namespace OCA\ContractCheck\Middleware;
 
 use OCA\ContractCheck\Exception\AppAccessDeniedException;
 use OCA\ContractCheck\Service\AccessService;
+use OCA\ContractCheck\Service\InstanceBrandService;
 use OCA\ContractCheck\Support\AssetRegistrar;
 use OCA\ContractCheck\Support\SafeHomeUrl;
 use OCP\AppFramework\Controller;
@@ -42,7 +43,13 @@ class AccessMiddleware extends Middleware
 		private readonly IRequest $request,
 		private readonly IL10N $l10n,
 		private readonly IURLGenerator $urlGenerator,
+		private readonly ?InstanceBrandService $instanceBrand = null,
 	) {
+	}
+
+	private function brandName(): string
+	{
+		return $this->instanceBrand?->name() ?? InstanceBrandService::FALLBACK_NAME;
 	}
 
 	public function beforeController(Controller $controller, string $methodName): void
@@ -75,6 +82,8 @@ class AccessMiddleware extends Middleware
 
 			return new TemplateResponse('contractcheck', 'access-denied', [
 				'homeUrl' => SafeHomeUrl::resolve($this->urlGenerator),
+				'homeLabel' => $this->l10n->t('Back to %s', [$this->brandName()]),
+				'instanceName' => $this->brandName(),
 			], 'user', Http::STATUS_FORBIDDEN);
 		}
 		throw $exception;

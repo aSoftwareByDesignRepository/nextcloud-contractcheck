@@ -38,7 +38,7 @@
   "At least 12 characters. Without this passphrase the file cannot be restored — store it safely.": "En az 12 karakter. Bu parola olmadan dosya geri yüklenemez — güvenli saklayın.",
   "Audit history": "Denetim geçmişi",
   "Auto-renewing": "Otomatik yenilenen",
-  "Back to Nextcloud": "Nextcloud'a dön",
+  "Back to %s": "Nextcloud'a dön",
   "Basics": "Temel bilgiler",
   "Breadcrumb": "İçerik haritası",
   "Bring in contracts from a CSV file.": "CSV dosyasından sözleşme içe aktarın.",
