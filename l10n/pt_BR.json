@@ -38,7 +38,7 @@
 		"At least 12 characters. Without this passphrase the file cannot be restored — store it safely.": "Pelo menos 12 caracteres. Sem esta senha longa, o arquivo não pode ser restaurado — guarde-a em segurança.",
 		"Audit history": "Histórico de alterações",
 		"Auto-renewing": "Renovação automática",
-		"Back to %s": "Voltar ao Nextcloud",
+		"Back to %s": "Voltar ao %s",
 		"Basics": "Informações básicas",
 		"Breadcrumb": "Trilha de navegação",
 		"Bring in contracts from a CSV file.": "Importe contratos de um arquivo CSV.",

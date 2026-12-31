@@ -1,5 +1,5 @@
 OC.L10N.register(
-	"ctc-wt",
+	"ff-contractcheck",
 	{
 	"(no cost center)" : "（無成本中心）",
 	"(opens in a new tab)" : "（在新標籤頁中開啟）",
@@ -39,7 +39,7 @@ OC.L10N.register(
 	"At least 12 characters. Without this passphrase the file cannot be restored — store it safely." : "至少 12 個字元。沒有此口令檔案將無法恢復——請妥善保管。",
 	"Audit history" : "稽核歷史",
 	"Auto-renewing" : "自動續訂",
-	"Back to %s" : "返回 Nextcloud",
+	"Back to %s" : "返回 %s",
 	"Basics" : "基本資訊",
 	"Breadcrumb" : "麵包屑",
 	"Bring in contracts from a CSV file." : "從 CSV 檔案匯入合約。",

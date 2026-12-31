@@ -1,5 +1,5 @@
 OC.L10N.register(
-	"ctc-wt",
+	"ff-contractcheck",
 	{
 	"(no cost center)" : "(no cost center)",
 	"(opens in a new tab)" : "(opens in a new tab)",
